@@ -14,15 +14,8 @@ import PedidoConfirmado from './pages/PedidoConfirmado'
 import Login from './pages/Login'
 import Cadastro from './pages/Cadastro'
 import MinhaConta from './pages/MinhaConta'
+import Servicos from './pages/Servico'
 
-function Servicos() {
-  return (
-    <main>
-      <h1>Serviços</h1>
-      <p>Conheça os serviços do Jardim Pet.</p>
-    </main>
-  )
-}
 
 function App() {
   return (
