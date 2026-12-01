@@ -1,51 +1,819 @@
 
+/* =========================================================
+   JARDIM PET — NOSSO JARDIM
+   Identidade: Botanical Contemporary
+   ========================================================= */
+
+
+/* ---------- TOKENS ---------- */
+
+.garden-page {
+  --garden-bg: #F8F3E8;
+  --garden-bg-sage: #EDF1DF;
+
+  --garden-foliage: #82A94A;
+  --garden-forest: #456B38;
+  --garden-olive: #82965D;
+
+  --garden-ink: #2F3628;
+  --garden-muted: #626950;
+  --garden-line: #DDE3CD;
+
+  --garden-tile: #FFFCF5;
+
+  --garden-intro: #82A94A;
+  --garden-intro-ink: #263A2A;
+
+  --garden-font-display: 'Fraunces', Georgia, serif;
+  --garden-font-ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  min-height: 60vh;
+  padding-bottom: 40px;
+
+  overflow-x: clip;
+
+  background: var(--garden-bg);
+  color: var(--garden-ink);
+  font-family: var(--garden-font-ui);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
 .garden-intro {
-  padding: 64px 24px 48px;
-  background-color: var(--color-sand);
-  text-align: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  min-height: 440px;
+  padding: 64px 8%;
+
+  overflow: hidden;
+
+  background: var(--garden-intro);
+  color: var(--garden-intro-ink);
+}
+
+.garden-intro-content {
+  position: relative;
+  z-index: 2;
+
+  width: 48%;
+  max-width: 580px;
+}
+
+.garden-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  color: var(--garden-intro-ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.garden-eyebrow::before {
+  content: "";
+
+  width: 1.8rem;
+  height: 1px;
+
+  background: currentColor;
 }
 
 .garden-intro h1 {
-  margin: 16px 0;
-  color: var(--color-dark-green);
-  font-size: clamp(40px, 6vw, 64px);
+  margin: 18px 0;
+
+  color: var(--garden-intro-ink);
+  font-family: var(--garden-font-display);
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
 }
 
 .garden-intro p {
-  max-width: 540px;
+  max-width: 440px;
+  margin: 0;
+
+  color: var(--garden-intro-ink);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+
+/* ---------- FOTOGRAFIA ---------- */
+
+.garden-intro-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  width: 58%;
+  height: 100%;
+}
+
+.garden-intro-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: 30% center;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.15) 12%,
+    rgba(0, 0, 0, 0.65) 32%,
+    black 55%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.15) 12%,
+    rgba(0, 0, 0, 0.65) 32%,
+    black 55%
+  );
+}
+
+
+/* =========================================================
+   CONTEÚDO PRINCIPAL
+   ========================================================= */
+
+.garden-section {
+  width: min(calc(100% - 48px), 1200px);
   margin: 0 auto;
-  color: var(--color-dark-green);
+}
+
+
+/* =========================================================
+   NAVEGAÇÃO POR CATEGORIAS
+   ========================================================= */
+
+.garden-navigation {
+  margin: 0 0 76px;
+  padding: 58px 0 0;
+
+  color: var(--garden-forest);
+}
+
+.garden-dock {
+  width: 100%;
+}
+
+.garden-dock-heading {
+  padding-bottom: 28px;
+  text-align: center;
+}
+
+.garden-dock-heading h2 {
+  margin: 0;
+
+  color: var(--garden-forest);
+  font-family: var(--garden-font-display);
+  font-size: clamp(25px, 2.5vw, 30px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.garden-dock-heading p {
+  margin: 7px 0 0;
+
+  color: var(--garden-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+
+/* ---------- BLOCOS DE CATEGORIAS ---------- */
+
+.garden-category-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.garden-category-link {
+  --tile-min-h: 76px;
+  --tile-pad: 17px;
+  --arrow-size: 30px;
+
+  --corner-lg: 22px;
+  --corner-sm: 8px;
+
+  --shape-rest: var(--corner-lg) var(--corner-sm) var(--corner-lg) var(--corner-sm);
+  --shape-hover: var(--corner-sm) var(--corner-lg) var(--corner-sm) var(--corner-lg);
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  min-height: var(--tile-min-h);
+  padding: 12px var(--tile-pad);
+
+  border: 1px solid var(--garden-line);
+  border-radius: var(--shape-rest);
+
+  background: var(--garden-tile);
+  color: var(--garden-forest);
+
+  text-decoration: none;
+
+  transition:
+    transform 0.25s ease,
+    border-radius 0.35s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.garden-category-name {
+  flex: 1;
+  min-width: 0;
+
+  color: var(--garden-forest);
+  font-family: var(--garden-font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.garden-category-link::after {
+  content: "";
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+
+  border-radius: 50%;
+  background: var(--garden-forest);
+
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.garden-category-link::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+
+  top: 50%;
+  right: calc(var(--tile-pad) + var(--arrow-size) * 0.28);
+
+  width: calc(var(--arrow-size) * 0.42);
+  height: calc(var(--arrow-size) * 0.42);
+
+  background: var(--garden-bg);
+
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+
+  transform: translateY(-50%);
+  transition: transform 0.25s ease;
+}
+
+.garden-category-link:hover,
+.garden-category-link:focus-visible {
+  border-color: var(--garden-olive);
+  border-radius: var(--shape-hover);
+  box-shadow: 0 5px 16px rgb(47 54 40 / 7%);
+  transform: translateY(-3px);
+}
+
+.garden-category-link:hover::after,
+.garden-category-link:focus-visible::after {
+  background: var(--garden-foliage);
+  transform: scale(1.08);
+}
+
+.garden-category-link:hover::before,
+.garden-category-link:focus-visible::before {
+  transform: translate(2px, -50%);
+}
+
+.garden-category-link:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.garden-category-link:focus-visible {
+  outline: 3px solid var(--garden-foliage);
+  outline-offset: 4px;
+}
+
+.garden-category-link[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+
+.garden-category-count {
+  display: none;
+}
+
+
+/* =========================================================
+   BUSCA E TÍTULO DO CATÁLOGO
+   ========================================================= */
+
+.garden-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+
+  margin-bottom: 12px;
+}
+
+.garden-toolbar-title h2 {
+  margin: 0;
+
+  color: var(--garden-forest);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.garden-toolbar-count {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-height: 1.5em;
+  margin: 8px 0 0;
+
+  color: var(--garden-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.garden-toolbar-count::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--garden-foliage);
+}
+
+.garden-toolbar-count:empty::before {
+  display: none;
+}
+
+
+/* ---------- BUSCA ---------- */
+
+.garden-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: min(100%, 340px);
+  min-height: 46px;
+  padding: 0 2px;
+
+  border: none;
+  border-bottom: 1.5px solid var(--garden-olive);
+  border-radius: 0;
+
+  background: transparent;
+
+  transition: border-color 0.25s ease;
+}
+
+.garden-search:hover,
+.garden-search:focus-within {
+  border-bottom-color: var(--garden-forest);
+}
+
+.garden-search:focus-within {
+  outline: 2px solid var(--garden-foliage);
+  outline-offset: 4px;
+}
+
+.garden-search-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+
+  color: var(--garden-forest);
+}
+
+.garden-search-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.garden-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: var(--garden-ink);
+
+  font-family: var(--garden-font-ui);
   font-size: 15px;
 }
 
-@media (max-width: 650px) {
+.garden-search input::placeholder {
+  color: var(--garden-muted);
+  opacity: 0.9;
+}
+
+.garden-search input:focus {
+  outline: none;
+}
+
+
+/* =========================================================
+   CATEGORIAS DE PRODUTOS
+   ========================================================= */
+
+.garden-category {
+  position: relative;
+  isolation: isolate;
+
+  padding: 64px 0 72px;
+
+  scroll-margin-top: 24px;
+}
+
+.garden-category--sage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  top: 0;
+  bottom: 0;
+  left: 50%;
+
+  width: 100vw;
+  margin-left: -50vw;
+
+  background: var(--garden-bg-sage);
+}
+
+.garden-category-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+
+  margin-bottom: 28px;
+}
+
+.garden-category-header h3 {
+  margin: 0;
+
+  color: var(--garden-forest);
+  font-family: var(--garden-font-display);
+  font-size: clamp(30px, 3.2vw, 38px);
+  font-style: italic;
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.garden-category-total {
+  flex-shrink: 0;
+
+  color: var(--garden-forest);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   GRADE DE PRODUTOS
+   ========================================================= */
+
+.garden-page .product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+
+/* =========================================================
+   MENSAGENS
+   ========================================================= */
+
+.garden-message,
+.garden-empty {
+  padding: 56px 0;
+
+  color: var(--garden-muted);
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+
+/* =========================================================
+   TABLETS E TELAS MÉDIAS
+   ========================================================= */
+
+@media (max-width: 1000px) {
   .garden-intro {
-    padding: 48px 20px 36px;
+    min-height: 380px;
+    padding: 48px 6%;
+  }
+
+  .garden-intro-content {
+    width: 55%;
+  }
+
+  .garden-intro-image {
+    width: 55%;
+  }
+
+  .garden-intro h1 {
+    font-size: clamp(40px, 7vw, 60px);
+  }
+
+  .garden-navigation {
+    margin-bottom: 64px;
+    padding-top: 50px;
+  }
+
+  .garden-category-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .garden-category-link {
+    --tile-min-h: 72px;
+    --tile-pad: 16px;
+    --arrow-size: 30px;
+  }
+
+  .garden-category-name {
+    font-size: 19px;
+  }
+
+  .garden-page .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .garden-category {
+    padding: 56px 0 64px;
   }
 }
 
 
+/* =========================================================
+   TABLETS PEQUENOS E CELULARES
+   ========================================================= */
 
-.catalog-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 28px;
+@media (max-width: 760px) {
+  .garden-intro {
+    min-height: 480px;
+    padding: 48px 24px;
+
+    align-items: flex-end;
+  }
+
+  .garden-intro-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .garden-eyebrow,
+  .garden-intro h1,
+  .garden-intro p {
+    position: relative;
+    z-index: 2;
+  }
+
+  .garden-intro h1 {
+    font-size: 48px;
+  }
+
+  .garden-intro p {
+    font-size: 15px;
+  }
+
+  .garden-intro-image {
+    width: 100%;
+    height: 100%;
+  }
+
+  .garden-intro-image img {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.15) 15%,
+      rgba(0, 0, 0, 0.6) 40%,
+      black 65%
+    );
+
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.15) 15%,
+      rgba(0, 0, 0, 0.6) 40%,
+      black 65%
+    );
+  }
+
+  .garden-section {
+    width: min(calc(100% - 36px), 600px);
+  }
+
+  .garden-navigation {
+    margin: 0 0 56px;
+    padding-top: 46px;
+  }
+
+  .garden-dock-heading {
+    padding-bottom: 22px;
+  }
+
+  .garden-dock-heading h2 {
+    font-size: 25px;
+  }
+
+  .garden-dock-heading p {
+    font-size: 14px;
+  }
+
+  .garden-category-link {
+    --tile-min-h: 70px;
+    --tile-pad: 14px;
+    --arrow-size: 28px;
+    --corner-lg: 20px;
+  }
+
+  .garden-category-name {
+    font-size: 18px;
+  }
+
+  .garden-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 20px;
+
+    margin-bottom: 8px;
+  }
+
+  .garden-search {
+    width: 100%;
+  }
+
+  .garden-category {
+    padding: 48px 0 56px;
+  }
+
+  .garden-category-header {
+    margin-bottom: 22px;
+  }
 }
 
-.filter-button {
-  padding: 9px 16px;
-  border: 1px solid var(--color-sand);
-  border-radius: 24px;
-  background-color: transparent;
-  color: var(--color-dark-green);
-  font-weight: 700;
-  transition: background-color 0.2s, color 0.2s;
+
+/* =========================================================
+   CELULARES
+   ========================================================= */
+
+@media (max-width: 520px) {
+  .garden-page {
+    padding-bottom: 24px;
+  }
+
+  .garden-intro {
+    padding: 36px 20px 30px;
+  }
+
+  .garden-intro h1 {
+    font-size: 44px;
+  }
+
+  .garden-intro p {
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  .garden-section {
+    width: calc(100% - 36px);
+  }
+
+  .garden-navigation {
+    padding-top: 40px;
+    margin-bottom: 48px;
+  }
+
+  .garden-dock-heading {
+    padding-bottom: 20px;
+  }
+
+  .garden-dock-heading h2 {
+    font-size: 23px;
+  }
+
+  .garden-category-links {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .garden-category-link {
+    --tile-min-h: 64px;
+    --tile-pad: 16px;
+    --arrow-size: 28px;
+    --corner-lg: 18px;
+    --corner-sm: 7px;
+  }
+
+  .garden-category-name {
+    font-size: 18px;
+  }
+
+  .garden-toolbar-title h2 {
+    font-size: 23px;
+  }
+
+  .garden-category {
+    padding: 42px 0 48px;
+  }
+
+  .garden-category-header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .garden-category-header h3 {
+    font-size: 28px;
+  }
+
+  .garden-category-total {
+    padding-top: 6px;
+    font-size: 12px;
+  }
+
+  .garden-page .product-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 }
 
-.filter-button:hover,
-.filter-button.active {
-  border-color: var(--color-forest);
-  background-color: var(--color-forest);
-  color: var(--color-cream);
+
+/* =========================================================
+   ROLAGEM SUAVE
+   ========================================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* =========================================================
+   ACESSIBILIDADE — REDUÇÃO DE MOVIMENTO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-category-link,
+  .garden-category-link::before,
+  .garden-category-link::after,
+  .garden-search {
+    transition: none;
+  }
+
+  .garden-category-link:hover,
+  .garden-category-link:focus-visible,
+  .garden-category-link:active {
+    transform: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }
