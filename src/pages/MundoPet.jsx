@@ -44,28 +44,19 @@ function MundoPet() {
     (section) => section.products.length > 0
   )
 
-  const visibleSections = visibleCatalog.length
-
-  let summary = ''
-
-  if (!loading && !error) {
-    summary = search.trim()
-      ? pluralize(filteredProducts.length, 'resultado', 'resultados')
-      : `${pluralize(filteredProducts.length, 'produto', 'produtos')} em ${pluralize(visibleSections, 'categoria', 'categorias')}`
-  }
-
   return (
     <main className="catalog-page">
       <section className="catalog-intro">
         <div className="catalog-intro-content">
           <span className="catalog-eyebrow">
-            PARA CADA MOMENTO
+            Conforto, diversão e bem estar
           </span>
 
-          <h1>Mundo Pet</h1>
-
-          <p>
-            Tudo para acompanhar a rotina, o conforto e a diversão
+          <h1 className="catalog-intro-title">
+  Aqui você encontra tudo para o <em>seu pet</em>
+</h1>
+          <p className="catalog-intro-description">
+            Tudo que você precisa para garantir o conforto e o cuidado
             de quem faz parte da família.
           </p>
         </div>
@@ -87,15 +78,6 @@ function MundoPet() {
                 const isUnavailable =
                   !loading && !error && section.products.length === 0
 
-                const countLabel =
-                  loading || error
-                    ? ''
-                    : pluralize(
-                        section.products.length,
-                        'produto',
-                        'produtos'
-                      )
-
                 return (
                   <a
                     href={
@@ -110,10 +92,6 @@ function MundoPet() {
                     <span className="catalog-category-name">
                       {section.name}
                     </span>
-
-                    <span className="catalog-category-count">
-                      {countLabel}
-                    </span>
                   </a>
                 )
               })}
@@ -124,10 +102,6 @@ function MundoPet() {
         <div className="catalog-toolbar">
           <div className="catalog-toolbar-title">
             <h2>Produtos para o seu pet</h2>
-
-            <p className="catalog-toolbar-count" aria-live="polite">
-              {summary}
-            </p>
           </div>
 
           <div className="catalog-search">
