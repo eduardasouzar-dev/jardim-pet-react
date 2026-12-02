@@ -12,24 +12,33 @@
 
 .home {
   --home-bg: #F8F3E8;
+  --home-hero-bg: #E6C982;
   --home-bg-pets: #F1EEDC;
-  /* Atmosfera botânica — tons complementares */
+
   --home-apricot: #E6C0A0;
   --home-peach: #F0DCC5;
   --home-warm-clay: #DBAA86;
-  --home-pine: #1F3A35;
-  --home-botanical: #2F5A50;
-  --home-ink: #2F3628;
-  --home-ink-soft: #6B6F5C;
-  --home-forest: #4B6340;
-  --home-forest-deep: #38502F;
-  --home-olive: #7E9460;
-  --home-clay: #A85A30;
-  --home-clay-text: #94502B;   /* clay um pouco mais escuro, para texto pequeno (contraste) */
-  --home-line: #E3DDCB;
-  --home-placeholder: #E4E0CE; /* cor de fundo enquanto a foto carrega */
 
-  --home-gutter: 3rem;         /* margem lateral total (soma dos dois lados) */
+  --home-pine: #293C32;
+  --home-botanical: #2F5A50;
+
+  --home-ink: #30382D;
+  --home-ink-soft: #49483B;
+
+  --home-forest: #30382D;
+  --home-forest-deep: #293C32;
+  --home-olive: #82916B;
+
+  --home-clay: #A85A30;
+  --home-clay-text: #94502B;
+
+  --home-line: #E3DDCB;
+  --home-placeholder: #E4E0CE;
+
+  --home-photo-frame: rgba(130, 145, 107, 0.75);
+  --home-photo-inset: #F3E7D5;
+
+  --home-gutter: 3rem;
 
   --home-font-display: 'Fraunces', Georgia, serif;
   --home-font-ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -40,61 +49,95 @@
 
 
 /* =========================================================
-   HERO
+   HERO — FAIXA DE ENTRADA
    ========================================================= */
 
 .hero {
+  --hero-text: #4A3F2A;
+  --hero-text-soft: #5C4E37;
+  --hero-clay: #A85A30;
+  --hero-clay-deep: #8F4824;
+
   position: relative;
+  z-index: 1;
+
   display: flex;
   align-items: center;
-  min-height: clamp(560px, 46vw, 680px);
+
+  height: 500px;
+  min-height: 500px;
+  padding: 48px 8% 48px 11%;
+
   overflow: hidden;
   isolation: isolate;
+
+  background: var(--home-hero-bg);
+  border-bottom: none;
+  box-shadow: none;
+}
+
+/* Transição orgânica entre o hero e a primeira seção */
+
+.hero::after {
+  content: '';
+
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  z-index: 1;
+
+  height: clamp(28px, 4vw, 56px);
+
   background: var(--home-bg);
+  border-radius: 62% 38% 0 0 / 100% 100% 0 0;
+
+  pointer-events: none;
 }
 
 
-/* ---------- COMPOSIÇÃO DA IMAGEM ---------- */
+/* ---------- IMAGEM ---------- */
 
 .hero-visual {
-  --visual-w: 70%;
-
-  /* Ajustes finos do enquadramento do cachorro:
-     --pet-focus: parte da foto que fica visível (x y). 100% = encosta no lado direito da foto.
-     --pet-zoom:  aproxima a foto a partir da borda direita (1 = sem zoom; 1.1 = 10%). */
   --pet-focus: 100% 40%;
   --pet-zoom: 1;
 
   position: absolute;
-  inset: 0 0 0 auto;
+  top: 0;
+  right: 0;
   z-index: 0;
-  width: var(--visual-w);
+
+  width: 68%;
   height: 100%;
+
   overflow: hidden;
 }
 
 .hero-photo {
   position: absolute;
-  overflow: hidden;
   height: 100%;
+  overflow: hidden;
 }
 
 .hero-photo-pet {
-  top: 0;
-  right: 0;
-  z-index: 1;
+  inset: 0;
   width: 100%;
 
-  /* Esmaece à esquerda e embaixo; a direita termina na borda da tela */
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.4) 12%, #000 34%),
-    linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
-  -webkit-mask-composite: source-in;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 10%,
+    rgba(0, 0, 0, 0.55) 27%,
+    black 46%
+  );
 
-  mask-image:
-    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.4) 12%, #000 34%),
-    linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
-  mask-composite: intersect;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 10%,
+    rgba(0, 0, 0, 0.55) 27%,
+    black 46%
+  );
 }
 
 .hero-image {
@@ -111,37 +154,39 @@
 }
 
 
-/* ---------- CONTEÚDO DA HERO ---------- */
+/* ---------- CONTEÚDO ---------- */
 
 .hero-content {
   position: relative;
   z-index: 2;
-  width: min(100% - var(--home-gutter), 1320px);
-  margin: 0 auto;
-  padding: 5rem 0;
+
+  width: 65%;
+  max-width: 790px;
+  margin-left: 2%;
+  padding: 0;
 }
-
-
-/* Halo creme discreto */
 
 .hero-eyebrow,
 .hero h1,
 .hero-description,
 .hero-secondary-link {
-  text-shadow: 0 0 22px rgba(248, 243, 232, 0.85);
+  text-shadow: none;
 }
 
 
-/* Identificação superior */
+/* Identificação */
 
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  margin-bottom: 1.5rem;
-  color: var(--home-forest);
+
+  margin: 0;
+
+  color: var(--hero-text);
+
   font-family: var(--home-font-ui);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -149,119 +194,132 @@
 
 .hero-eyebrow::before {
   content: '';
+
   width: 1.8rem;
   height: 1px;
-  background: var(--home-clay);
+
+  background: #8B6545;
 }
 
 
 /* Título */
 
 .hero h1 {
-  max-width: 640px;
-  margin: 0;
-  color: var(--home-ink);
+  max-width: 760px;
+  margin: 14px 0;
+
+  color: var(--hero-text);
+
   font-family: var(--home-font-display);
-  font-size: clamp(3rem, 4.9vw, 4.4rem);
+  font-size: clamp(38px, 4.2vw, 56px);
   font-weight: 450;
+  letter-spacing: -0.035em;
   line-height: 1.06;
-  letter-spacing: -0.03em;
 }
 
 .hero-title-highlight {
-  display: inline-block;
-  color: var(--home-forest);
+  display: inline;
+
+  color: var(--hero-text);
+
   font-style: italic;
   font-weight: 450;
 }
 
-.title-leaf {
-  display: inline-block;
-  width: 0.62em;
-  height: 0.62em;
-  margin-left: 0.1em;
-  color: var(--home-olive);
-  vertical-align: 0.05em;
-}
 
-
-/* Texto de apoio */
+/* Descrição */
 
 .hero-description {
-  max-width: 450px;
-  margin: 1.5rem 0 0;
-  color: var(--home-ink-soft);
+  max-width: 510px;
+  margin: 0;
+
+  color: var(--hero-text-soft);
+
   font-family: var(--home-font-ui);
-  font-size: 1.02rem;
-  font-weight: 400;
-  line-height: 1.75;
+  font-size: 15.5px;
+  font-weight: 450;
+  line-height: 1.65;
+
   text-wrap: pretty;
 }
 
 
-/* Botões */
+/* ---------- BOTÕES DO HERO ---------- */
 
 .hero-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem 1.75rem;
-  margin-top: 2rem;
+
+  gap: 1rem 2.25rem;
+  margin-top: 1.25rem;
 }
 
-.hero-button {
+.hero-button,
+.hero-secondary-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
+
   min-height: 3rem;
   padding: 0 1.5rem;
-  border: 1px solid var(--home-forest);
+
+  border: 1px solid var(--hero-text);
   border-radius: 999px;
-  background: var(--home-forest);
-  color: var(--home-bg);
+
   font-family: var(--home-font-ui);
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 550;
   letter-spacing: 0.02em;
+
   text-decoration: none;
+
   transition:
     background-color 0.25s ease,
     border-color 0.25s ease,
     color 0.25s ease;
 }
 
-.hero-button:hover,
-.hero-button:focus-visible {
-  background: transparent;
-  color: var(--home-forest);
+
+/* Botão principal */
+
+.hero-button {
+  background: var(--hero-clay);
+  border-color: var(--hero-clay);
+  color: #F8F3E8;
 }
 
+.hero-button:hover,
+.hero-button:focus-visible {
+  background: var(--hero-clay-deep);
+  border-color: var(--hero-clay-deep);
+  color: #F8F3E8;
+}
+
+
+/* Botão secundário */
+
 .hero-secondary-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: var(--home-ink);
-  font-family: var(--home-font-ui);
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  transition: color 0.25s ease;
+  background: transparent;
+  color: var(--hero-text);
 }
 
 .hero-secondary-link:hover,
 .hero-secondary-link:focus-visible {
-  color: var(--home-forest);
+  background: var(--hero-text);
+  color: #F8F3E8;
 }
 
 
-/* Seta (usada na hero e nos links das seções) */
+/* Ícones */
 
 .home-arrow {
   flex-shrink: 0;
+
   width: 0.9rem;
   height: 0.9rem;
+
   transition: transform 0.25s ease;
 }
 
@@ -277,17 +335,22 @@
 
 /* =========================================================
    SEÇÕES DA HOME — PETS E JARDIM
-
-   Layout em grid com áreas nomeadas ("media" e "content").
-   No código, o texto sempre vem primeiro (leitura e tab);
-   no desktop, cada seção escolhe de que lado fica a imagem:
-   - Pets   → imagens à esquerda
-   - Jardim → imagens à direita (como a hero)
    ========================================================= */
 
 .home-feature {
   --feature-bg: var(--home-bg);
   --feature-areas: "content media";
+
+  /*
+     Espaçamento padrão entre colunas (compartilhado):
+     - --feature-gap        → gap real do grid
+     - --feature-media-gap  → distância visual desejada entre
+                              a borda da fotografia e o texto
+     - --feature-media-max  → largura máxima da área de mídia
+  */
+  --feature-gap: clamp(2rem, 4vw, 4rem);
+  --feature-media-gap: clamp(3rem, 6vw, 6rem);
+  --feature-media-max: 560px;
 
   padding: clamp(3.75rem, 8vw, 7rem) 0;
   background: var(--feature-bg);
@@ -297,210 +360,224 @@
   --feature-areas: "media content";
 }
 
+.home-feature--garden {
+  --feature-areas: "content media";
+}
+
+
+/* Identidade compartilhada pelas duas seções */
+
 .home-feature--pets,
 .home-feature--garden {
-
-  /* Contraste local e transição do fundo */
   --home-ink: #263B31;
   --home-ink-soft: #35463B;
   --home-forest: #35463B;
   --home-clay: #35463B;
   --home-clay-text: #263B31;
+
   --pets-atmosphere: #F0E1D0;
   --pets-fade: clamp(2rem, 3.5vw, 3rem);
 
   position: relative;
   isolation: isolate;
-  padding-block: clamp(3.5rem, 5.5vw, 5rem);
-}
 
-.home-feature--garden {
-  --feature-areas: "content media";
+  padding-block: clamp(3.5rem, 5.5vw, 5rem);
 }
 
 .home-feature-inner {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas: var(--feature-areas);
-  gap: clamp(2.5rem, 6vw, 6rem);
+  gap: var(--feature-gap);
   align-items: center;
+
   width: min(100% - var(--home-gutter), 1320px);
   margin-inline: auto;
 }
 
-@media (min-width: 861px) {
-  .home-feature--pets .home-feature-inner,
-  .home-feature--garden .home-feature-inner {
-    gap: clamp(1rem, 2vw, 2rem);
-  }
-
-  /* Jardim: aproxima as fotos do texto sem ampliar a composição. */
-  .home-feature--garden .home-feature-inner {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  }
-
-  .home-feature--garden .home-garden-media {
-    width: 83.333333%;
-    justify-self: start;
-  }
-}
-
 .home-feature-content {
   grid-area: content;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: 100%;
+  max-width: 520px;
 }
 
 
-/* Texto */
+/* ---------- TEXTO DAS SEÇÕES ---------- */
 
 .home-feature-label {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+
   margin-bottom: 1.3rem;
+
   color: var(--home-forest);
-  font: 600 0.72rem/1.4 var(--home-font-ui);
-  letter-spacing: 0.17em;
+
+  font: 650 0.78rem/1.4 var(--home-font-ui);
+  letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
 .home-feature-label::before {
   content: '';
+
   width: 1.7rem;
   height: 1px;
+
   background: var(--home-clay);
 }
 
 .home-feature h2 {
   margin: 0;
+
   color: var(--home-ink);
-  font: 450 clamp(2.8rem, 4.5vw, 4.5rem)/1.08 var(--home-font-display);
+
+  font: 450 clamp(2.6rem, 4.1vw, 4.15rem)/1.06 var(--home-font-display);
   letter-spacing: -0.035em;
 }
 
 .home-feature h2 em {
-  color: var(--home-forest);
-  font-weight: 450;
-}
-
-.home-feature--pets h2 em,
-
-.home-feature--garden h2 em {
   color: var(--home-clay-text);
+  font-weight: 450;
 }
 
 .home-feature p {
   max-width: 470px;
-  margin: 1.5rem 0 0;
+  margin: 1.25rem 0 0;
+
   color: var(--home-ink-soft);
-  font: 400 1rem/1.8 var(--home-font-ui);
+
+  font: 450 1.05rem/1.75 var(--home-font-ui);
   text-wrap: pretty;
 }
 
 
-/* MUNDO PET — refinamento tipográfico */
-.home-feature--pets:not(.is-clareira) h2,
-.home-feature--garden h2 {
-  font-size: clamp(2.6rem, 4.1vw, 4.15rem);
-  line-height: 1.06;
-}
+/* ---------- BOTÕES DAS SEÇÕES ---------- */
 
-.home-feature--pets:not(.is-clareira) p,
+/*
+   Mundo Pet e Nosso Jardim compartilham:
+   - mesma largura;
+   - mesma altura;
+   - mesmo preenchimento;
+   - mesma borda;
+   - mesma tipografia;
+   - mesma sombra;
+   - mesmo hover.
+*/
 
-.home-feature--garden p {
-  margin-top: 1.25rem;
-}
-
-.home-feature--pets .home-feature-label,
-
-.home-feature--garden .home-feature-label {
-  font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.13em;
-}
-
-.home-feature--pets p,
-
-.home-feature--garden p {
-  font-size: 1.05rem;
-  font-weight: 450;
-  line-height: 1.75;
-}
-
-
-/* Link da seção — área de toque maior sem mudar a posição visual do texto */
-
-.home-feature-link {
+.home-feature--pets:not(.is-clareira) .home-feature-link,
+.home-feature--garden .home-feature-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.7rem;
-  margin-top: 1.3rem;
-  padding: 0.5rem 0 0.4rem;
-  border-bottom: 1px solid currentColor;
-  color: var(--home-forest);
-  font: 600 0.92rem var(--home-font-ui);
-  text-decoration: none;
-  transition: color 0.25s ease;
-}
 
-.home-feature-link:hover,
-.home-feature-link:focus-visible {
-  color: var(--home-clay-text);
-}
-
-
-/* CTA da seção pets: botão outline */
-.home-feature--pets .home-feature-link,
-.home-feature--garden .home-feature-link {
+  box-sizing: border-box;
+  width: 15rem;
+  min-height: 3rem;
   margin-top: 1.75rem;
   padding: 0.8rem 1.5rem;
-  border: 1.5px solid currentColor;
+
+  border: 1.5px solid #354F38;
   border-radius: 999px;
+
+  background: #354F38;
+  color: #F8F3E8;
+
+  font: 600 0.92rem var(--home-font-ui);
+  text-align: center;
+  text-decoration: none;
+
+  box-shadow:
+    0 3px 7px rgba(38, 59, 49, 0.12),
+    0 8px 18px rgba(38, 59, 49, 0.10);
+
   transition:
     background-color 0.25s ease,
-    color 0.25s ease;
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
-.home-feature--garden .home-feature-link:hover,
-.home-feature--pets .home-feature-link:hover,
-.home-feature--pets .home-feature-link:focus-visible,
-.home-feature--garden .home-feature-link:focus-visible {
-  background: var(--home-forest);
-  color: var(--home-bg);
-}
+/* Mesmo hover para os dois botões */
 
-.home-feature--garden .home-feature-link:hover,
 .home-feature--pets:not(.is-clareira) .home-feature-link:hover,
 .home-feature--pets:not(.is-clareira) .home-feature-link:focus-visible,
+.home-feature--garden .home-feature-link:hover,
 .home-feature--garden .home-feature-link:focus-visible {
-  border-color: var(--home-forest);
+  background: #263B31;
+  border-color: #263B31;
+  color: #F8F3E8;
+
+  box-shadow: 0 8px 18px rgba(38, 59, 49, 0.18);
+  transform: translateY(-2px);
 }
 
-.home-feature--pets.is-clareira .home-feature-link:hover,
-.home-feature--pets.is-clareira .home-feature-link:focus-visible {
-  color: var(--home-pine);
-}
 
-/* Mídia — base compartilhada */
+/* =========================================================
+   MÍDIA — ESTRUTURA COMPARTILHADA
+   ========================================================= */
 
 .home-pets-media,
 .home-garden-media {
   grid-area: media;
+
   position: relative;
+  isolation: isolate;
+
+  box-sizing: border-box;
   width: 100%;
+  max-width: var(--feature-media-max);
+  aspect-ratio: 1.25 / 1;
+}
+
+/*
+   A área de mídia do Jardim utiliza exatamente
+   as mesmas dimensões da área de mídia do Mundo Pet.
+   A seção 2 permanece inalterada.
+*/
+
+.home-feature--garden .home-garden-media {
+  width: 100%;
+  max-width: var(--feature-media-max);
+  aspect-ratio: 1.25 / 1;
+  justify-self: stretch;
 }
 
 .home-pets-photo,
 .home-garden-photo {
+  position: absolute;
+
   box-sizing: border-box;
   overflow: hidden;
+
+  height: auto;
+  aspect-ratio: 1 / 1;
+
   background: var(--home-placeholder);
+
+  border: 1px solid var(--home-photo-frame);
+  border-radius: 12px;
+
+  box-shadow:
+    inset 0 0 0 3px var(--home-photo-inset),
+    0 4px 12px rgba(67, 49, 32, 0.07),
+    0 16px 36px rgba(67, 49, 32, 0.12);
 }
 
 .home-pets-photo img,
 .home-garden-photo img {
   display: block;
+
   width: 100%;
   height: 100%;
+
   object-fit: cover;
 }
 
@@ -509,54 +586,32 @@
    PETS — COMPOSIÇÃO FOTOGRÁFICA
    ========================================================= */
 
-.home-pets-media,
-.home-garden-media {
-  --dog-size: 66%;
-  --cat-size: 38%;
-
-  aspect-ratio: 1.25 / 1;
-  isolation: isolate;
+.home-feature--pets .home-pets-media {
+  --pet-photo-size: 56%;
 }
 
-.home-pets-photo,
-.home-garden-photo {
-  position: absolute;
-  transform: none;
-  aspect-ratio: 1 / 1;
-  height: auto;
-  border-radius: 12px;
-  border: 2px solid #F3E7D5;
-  box-shadow:
-    0 4px 12px rgba(67, 49, 32, 0.06),
-    0 16px 36px rgba(67, 49, 32, 0.10);
-}
+/* Foto do gato */
 
-.home-feature--pets.is-clareira .home-pets-photo {
-  border-radius: 24px;
-  border: 5px solid #F6EFE3;
-  box-shadow:
-    0 4px 10px rgba(67, 49, 32, 0.10),
-    0 18px 40px rgba(67, 49, 32, 0.20);
-}
-
-/* Gato: menor, rosto livre */
 .home-pets-photo--cat {
   z-index: 1;
   top: 0;
-  left: 0;
-  width: var(--cat-size);
+  left: 8%;
+
+  width: var(--pet-photo-size);
 }
 
 .home-pets-photo--cat img {
   object-position: 75% 40%;
 }
 
-/* Cachorro: foto principal */
+/* Foto do cachorro */
+
 .home-pets-photo--dog {
   z-index: 2;
-  right: 0;
-  bottom: 0;
-  width: var(--dog-size);
+  right: -10%;
+  bottom: -10%;
+
+  width: var(--pet-photo-size);
 }
 
 .home-pets-photo--dog img {
@@ -564,44 +619,71 @@
 }
 
 
+/* Moldura especial da Clareira */
+
+.home-feature--pets.is-clareira .home-pets-photo {
+  border: 5px solid #F6EFE3;
+  border-radius: 24px;
+
+  box-shadow:
+    0 4px 10px rgba(67, 49, 32, 0.10),
+    0 18px 40px rgba(67, 49, 32, 0.20);
+}
+
+
 /* =========================================================
-   MUNDO PET — ATMOSFERA BOTÂNICA
-   Luz pêssego suave sobre o creme, concentrada atrás das fotos.
+   ATMOSFERA BOTÂNICA
    ========================================================= */
 
 .home-feature--pets::before,
 .home-feature--garden::before {
   content: '';
+
   position: absolute;
   inset: 0;
   z-index: -1;
+
   pointer-events: none;
+
   background:
-    radial-gradient(ellipse 65% 90% at 12% 50%,
-      var(--pets-atmosphere) 0%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg,
-    transparent 0%, #000 var(--pets-fade),
-      #000 calc(100% - var(--pets-fade)), transparent 100%);
-  mask-image: linear-gradient(180deg,
-    transparent 0%, #000 var(--pets-fade),
-      #000 calc(100% - var(--pets-fade)), transparent 100%);
+    radial-gradient(
+      ellipse 65% 90% at 12% 50%,
+      var(--pets-atmosphere) 0%,
+      transparent 100%
+    );
+
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 var(--pets-fade),
+    #000 calc(100% - var(--pets-fade)),
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 var(--pets-fade),
+    #000 calc(100% - var(--pets-fade)),
+    transparent 100%
+  );
 }
+
 
 /* =========================================================
    VARIANTE B — CLAREIRA
-   Adicione is-clareira à classe da seção no Home.jsx.
-   Faixas de transição com altura fixa em relação ao padding:
-   todo o conteúdo permanece sobre a área verde opaca.
    ========================================================= */
 
 .home-feature--pets.is-clareira {
   --pets-fade-top: clamp(2rem, 3.5vw, 3rem);
   --pets-fade-bottom: clamp(2.75rem, 5vw, 4rem);
+
   --home-ink: #F8F3E8;
   --home-ink-soft: #D8E2D4;
   --home-forest: #C8DDBF;
   --home-clay: #E8B38D;
   --home-clay-text: #F0C5A5;
+
   padding-block:
     calc(var(--pets-fade-top) + 1.5rem)
     calc(var(--pets-fade-bottom) + 1.5rem);
@@ -609,42 +691,155 @@
 
 .home-feature--pets.is-clareira::before {
   background:
-    radial-gradient(ellipse 85% 120% at 8% 28%,
-      var(--home-botanical) 0%, transparent 72%),
-    linear-gradient(125deg, #294B41 0%, var(--home-pine) 48%, #172F2A 100%);
-  -webkit-mask-image: linear-gradient(180deg,
-    transparent 0%, #000 var(--pets-fade-top),
-    #000 calc(100% - var(--pets-fade-bottom)), transparent 100%);
-  mask-image: linear-gradient(180deg,
-    transparent 0%, #000 var(--pets-fade-top),
-    #000 calc(100% - var(--pets-fade-bottom)), transparent 100%);
+    radial-gradient(
+      ellipse 85% 120% at 8% 28%,
+      var(--home-botanical) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      125deg,
+      #294B41 0%,
+      var(--home-pine) 48%,
+      #172F2A 100%
+    );
+
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 var(--pets-fade-top),
+    #000 calc(100% - var(--pets-fade-bottom)),
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 var(--pets-fade-top),
+    #000 calc(100% - var(--pets-fade-bottom)),
+    transparent 100%
+  );
+}
+
+/* Botão da Clareira preserva o tratamento próprio */
+
+.home-feature--pets.is-clareira .home-feature-link {
+  background: transparent;
+  border-color: var(--home-forest);
+  color: var(--home-ink);
+
+  box-shadow: none;
+}
+
+.home-feature--pets.is-clareira .home-feature-link:hover,
+.home-feature--pets.is-clareira .home-feature-link:focus-visible {
+  background: var(--home-forest);
+  border-color: var(--home-forest);
+  color: #172F2A;
+
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+  transform: translateY(-2px);
 }
 
 
 /* =========================================================
-   JARDIM — composição espelhada e atmosfera botânica
+   JARDIM — COMPOSIÇÃO ESPELHADA
    ========================================================= */
+
 .home-feature--garden::before {
-  background: radial-gradient(ellipse 65% 90% at 88% 50%,
-    var(--pets-atmosphere) 0%, transparent 100%);
+  background:
+    radial-gradient(
+      ellipse 65% 90% at 88% 50%,
+      var(--pets-atmosphere) 0%,
+      transparent 100%
+    );
 }
+
+/* Foto principal */
 
 .home-garden-photo--main {
   z-index: 2;
   left: 0;
-  bottom: 0;
-  width: var(--dog-size);
+  bottom: 4%;
+
+  width: 56%;
+}
+
+/* Foto de detalhe — mesmo tamanho da principal */
+
+.home-garden-photo--detail {
+  z-index: 1;
+  top: 0;
+  right: 0;
+
+  width: 56%;
 }
 
 .home-garden-photo--main img {
   object-position: 55% 60%;
 }
 
-.home-garden-photo--detail {
-  z-index: 1;
-  right: 0;
-  top: 0;
-  width: 46%;
+
+/* =========================================================
+   ESPAÇAMENTO PADRÃO ENTRE FOTOGRAFIAS E CONTEÚDO
+   (somente desktop, quando as seções têm duas colunas)
+
+   As colunas e as áreas de mídia NÃO são alteradas.
+   Apenas o bloco de conteúdo é posicionado dentro da
+   própria coluna, de modo que a distância entre a borda
+   visível das fotografias e o texto seja sempre igual a
+   --feature-media-gap nas duas seções.
+   ========================================================= */
+
+@media (min-width: 861px) {
+
+  /*
+     PETS — mídia na coluna 1, conteúdo na coluna 2.
+
+     A foto do cachorro avança 10% da largura da mídia
+     para fora (right: -10%). Por isso a borda visível
+     das fotos termina em 110% da largura da mídia.
+
+     Em margens, a porcentagem é relativa à largura da
+     coluna (100% = coluna). Então:
+     - coluna menor que a mídia máxima → mídia = coluna
+       → sobra a compensar = 10% da coluna;
+     - coluna maior → mídia = --feature-media-max
+       → sobra = (mídia × 1.1) − coluna.
+     O min() escolhe automaticamente o caso correto.
+
+     Se alterar o "right: -10%" da foto do cachorro,
+     ajuste o 10% e o 1.1 abaixo.
+  */
+  .home-feature--pets .home-feature-content {
+    width: auto;
+    margin-inline-start: max(
+      0px,
+      calc(
+        var(--feature-media-gap)
+        - var(--feature-gap)
+        + min(
+            10%,
+            calc(var(--feature-media-max) * 1.1 - 100%)
+          )
+      )
+    );
+  }
+
+  /*
+     JARDIM — conteúdo na coluna 1, mídia na coluna 2.
+
+     O conteúdo é encostado no fim da coluna 1 e recebe
+     uma margem que, somada ao gap do grid, resulta
+     exatamente em --feature-media-gap até a mídia.
+  */
+  .home-feature--garden .home-feature-content {
+    justify-self: end;
+    width: fit-content;
+    margin-inline-end: max(
+      0px,
+      calc(var(--feature-media-gap) - var(--feature-gap))
+    );
+  }
 }
 
 
@@ -659,45 +854,59 @@
   outline-offset: 4px;
 }
 
+.hero-button:focus-visible,
+.hero-secondary-link:focus-visible {
+  outline-color: var(--hero-text);
+}
+
 
 /* =========================================================
    RESPONSIVIDADE
    ========================================================= */
 
-@media (max-width: 1279px) {
-  .hero-visual { --visual-w: 66%; }
+
+/* ---------- HERO · Tablets ---------- */
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .hero {
+    height: 450px;
+    min-height: 450px;
+    padding: 42px 6%;
+  }
+
+  .hero-content {
+    width: 58%;
+    max-width: 620px;
+    margin-left: 1%;
+  }
+
+  .hero-visual {
+    width: 62%;
+  }
+
+  .hero h1 {
+    max-width: 600px;
+    font-size: clamp(38px, 5.2vw, 50px);
+  }
+
+  .hero-description {
+    max-width: 440px;
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    gap: 0.9rem 1.25rem;
+  }
 }
 
-/* Tablet: a hero mantém o layout; o texto de apoio não avança sobre a foto */
-@media (max-width: 900px) {
-  .hero { min-height: 600px; }
-  .hero-visual { --visual-w: 62%; }
-  .hero h1 { font-size: clamp(2.7rem, 6vw, 3.7rem); }
-  .hero-description { max-width: min(370px, 42vw); }
-}
 
-/* Tablet e celular: seções de pets e jardim em coluna única, texto primeiro */
+/* ---------- SEÇÕES · Tablets e celulares ---------- */
+
 @media (max-width: 860px) {
   .home-feature,
   .home-feature--pets,
-  .home-feature--garden { --feature-areas: "content" "media"; }
-
-  /* A luz acompanha a nova ordem: texto acima, fotos abaixo. */
-  .home-feature--garden::before {
-    background: radial-gradient(ellipse 85% 48% at 80% 78%,
-      var(--pets-atmosphere) 0%, transparent 100%);
-  }
-
-  .home-feature--pets:not(.is-clareira)::before {
-    background:
-      radial-gradient(ellipse 85% 48% at 20% 78%,
-        var(--pets-atmosphere) 0%, transparent 100%);
-    -webkit-mask-image: linear-gradient(180deg,
-      transparent 0%, #000 var(--pets-fade),
-      #000 calc(100% - var(--pets-fade)), transparent 100%);
-    mask-image: linear-gradient(180deg,
-      transparent 0%, #000 var(--pets-fade),
-      #000 calc(100% - var(--pets-fade)), transparent 100%);
+  .home-feature--garden {
+    --feature-areas: "content" "media";
   }
 
   .home-feature-inner {
@@ -705,58 +914,177 @@
     gap: 2.5rem;
   }
 
-  .home-feature h2 { font-size: clamp(2.6rem, 6.5vw, 3.4rem); }
-  .home-feature--pets:not(.is-clareira) h2,
-  .home-feature--garden h2 { font-size: clamp(2.6rem, 6.5vw, 3.4rem); }
+  .home-feature--garden::before {
+    background:
+      radial-gradient(
+        ellipse 85% 48% at 80% 78%,
+        var(--pets-atmosphere) 0%,
+        transparent 100%
+      );
+  }
+
+  .home-feature--pets:not(.is-clareira)::before {
+    background:
+      radial-gradient(
+        ellipse 85% 48% at 20% 78%,
+        var(--pets-atmosphere) 0%,
+        transparent 100%
+      );
+
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 var(--pets-fade),
+      #000 calc(100% - var(--pets-fade)),
+      transparent 100%
+    );
+
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 var(--pets-fade),
+      #000 calc(100% - var(--pets-fade)),
+      transparent 100%
+    );
+  }
+
+  .home-feature h2 {
+    font-size: clamp(2.6rem, 6.5vw, 3.4rem);
+  }
 
   .home-pets-media,
   .home-garden-media {
-    max-width: 560px;
+    max-width: var(--feature-media-max);
   }
 
-  /* Mantém a alternância: pets à esquerda, jardim à direita */
-  .home-garden-media { margin-inline-start: auto; }
+  .home-garden-media {
+    margin-inline-start: auto;
+  }
 }
 
-@media (max-width: 640px) {
-  .home { --home-gutter: 2.5rem; }
 
-  /* Hero em coluna: texto em cima, foto embaixo */
-  .hero { flex-direction: column; align-items: stretch; min-height: 0; }
-  .hero-content { order: 1; padding: 3.25rem 0 0; }
-  .hero-visual {
-    position: relative;
-    inset: auto;
-    order: 2;
+/* ---------- HERO · Celulares ---------- */
+
+@media (max-width: 760px) {
+  .hero {
+    height: auto;
+    min-height: 480px;
+    padding: 48px 24px;
+
+    align-items: flex-end;
+  }
+
+  .hero-content {
     width: 100%;
-    height: clamp(300px, 90vw, 440px);
-    margin-top: -2.25rem;
-    overflow: hidden;
+    max-width: 100%;
+    margin-left: 0;
   }
-  .hero-photo-pet {
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.25) 10%, #000 28%, #000 86%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.25) 10%, #000 28%, #000 86%, transparent 100%);
-    -webkit-mask-composite: source-over;
-    mask-composite: add;
-  }
-  .hero-photo-pet .hero-image { object-position: 75% center; }
-  .hero h1 { max-width: 500px; font-size: clamp(2.6rem, 10.5vw, 3.4rem); }
-  .hero-description { max-width: 420px; font-size: 0.98rem; }
-  .hero-actions { gap: 0.9rem 1.5rem; margin-top: 1.5rem; }
-  .hero-button { min-height: 2.9rem; padding: 0 1.3rem; font-size: 0.86rem; }
-  .hero-secondary-link { font-size: 0.86rem; }
 
-  /* Pets e jardim */
-  .home-feature-inner { gap: 2rem; }
-  .home-feature h2 { font-size: clamp(2.7rem, 10vw, 3.5rem); }
-  .home-feature p { margin-top: 1.2rem; font-size: 0.96rem; }
+  .hero-eyebrow,
+  .hero h1,
+  .hero-description,
+  .hero-actions {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    font-size: 48px;
+  }
+
+  .hero-description {
+    max-width: 420px;
+    font-size: 15px;
+  }
+
+  .hero-visual {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-photo-pet {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.15) 15%,
+      rgba(0, 0, 0, 0.6) 40%,
+      black 65%
+    );
+
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.15) 15%,
+      rgba(0, 0, 0, 0.6) 40%,
+      black 65%
+    );
+  }
+
+  .hero-photo-pet .hero-image {
+    object-position: 75% center;
+  }
+
+  .hero-actions {
+    gap: 0.9rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .hero-button,
+  .hero-secondary-link {
+    min-height: 2.9rem;
+    padding: 0 1.3rem;
+    font-size: 0.86rem;
+  }
+}
+
+
+/* ---------- HERO · Celulares pequenos ---------- */
+
+@media (max-width: 520px) {
+  .hero {
+    padding: 36px 20px 30px;
+  }
+
+  .hero h1 {
+    font-size: 44px;
+  }
+
+  .hero-description {
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    gap: 0.85rem;
+  }
+}
+
+
+/* ---------- SEÇÕES · Telas pequenas ---------- */
+
+@media (max-width: 640px) {
+  .home {
+    --home-gutter: 2.5rem;
+  }
+
+  .home-feature-inner {
+    gap: 2rem;
+  }
+
+  .home-feature h2 {
+    font-size: clamp(2.6rem, 9vw, 3.3rem);
+  }
+
+  .home-feature p {
+    margin-top: 1.2rem;
+    font-size: 1rem;
+  }
 
   .home-feature--pets:not(.is-clareira),
-  .home-feature--garden { padding-block: 3rem; }
-  .home-feature--pets:not(.is-clareira) h2,
-  .home-feature--garden h2 { font-size: clamp(2.6rem, 9vw, 3.3rem); }
-  .home-feature--pets:not(.is-clareira) p,
-  .home-feature--garden p { margin-top: 1.2rem; font-size: 1rem; }
+  .home-feature--garden {
+    padding-block: 3rem;
+  }
 
   .home-feature--pets.is-clareira {
     --pets-fade-top: 2rem;
@@ -766,21 +1094,25 @@
   .home-pets-photo,
   .home-garden-photo {
     border-radius: 10px;
-    border-width: 2px;
+    border-width: 1px;
   }
 
   .home-feature--pets.is-clareira .home-pets-photo {
     border-radius: 18px;
     border-width: 3px;
   }
-
 }
+
+
+/* =========================================================
+   ACESSIBILIDADE
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .hero-button,
   .hero-secondary-link,
   .home-arrow,
-  .home-feature-link,
-  .home-feature--pets .home-feature-link,
-  .home-feature--garden .home-feature-link { transition: none; }
+  .home-feature-link {
+    transition: none;
+  }
 }
