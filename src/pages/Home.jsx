@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom'
 import './Home.css'
 
@@ -41,47 +42,17 @@ function Home() {
 
         <div className="hero-content">
           <span className="hero-eyebrow">
-            Pet &amp; Jardim
+            Afeto &amp; natureza
           </span>
 
           <h1>
-            Dois mundos<br />
-            que combinam<br />
-            <em className="hero-title-highlight">
-              com você.
-              <svg
-                className="title-leaf"
-                viewBox="0 0 32 32"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path
-                  d="M7 29C9 20 14 12 23 4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-                <path
-                  fill="currentColor"
-                  d="M11.2 19.4C6.5 18.6 4.6 14 6 10c4.6.4 7.4 4 5.2 9.4Z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M15.4 13.6c.6-4.9 4.2-7.7 8.4-7.6.6 4.8-2.2 8.2-8.4 7.6Z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M13.2 21.2c4.2-1.6 8.4-.4 10.6 3.4-3.4 3.2-8.2 2.6-10.6-3.4Z"
-                />
-              </svg>
-            </em>
+            Dois mundos que<br />
+            combinam <em className="hero-title-highlight">com você.</em>
           </h1>
 
           <p className="hero-description">
-            Produtos para o cuidado dos pets e uma seleção especial
-            para quem gosta de trazer a natureza para perto.
-            Tudo reunido em um só lugar.
+            Um lugar para cuidar de quem faz parte da sua vida
+            e trazer mais verde, aconchego e beleza para o seu dia a dia.
           </p>
 
           <div className="hero-actions">
@@ -104,7 +75,6 @@ function Home() {
       >
         <div className="home-feature-inner">
 
-          {/* Conteúdo textual */}
           <div className="home-feature-content">
             <span className="home-feature-label">
               Para quem faz parte da família
@@ -126,10 +96,8 @@ function Home() {
             </Link>
           </div>
 
-          {/* Composição fotográfica */}
           <div className="home-pets-media">
 
-            {/* Fotografia do gato */}
             <div className="home-pets-photo home-pets-photo--cat">
               <img
                 src="/images/gato-laranja-acolhedor-v3.jpg"
@@ -139,7 +107,6 @@ function Home() {
               />
             </div>
 
-            {/* Fotografia do cachorro */}
             <div className="home-pets-photo home-pets-photo--dog">
               <img
                 src="/images/cachorro-marrom-e-branco.jpg"
@@ -161,7 +128,6 @@ function Home() {
       >
         <div className="home-feature-inner">
 
-          {/* Conteúdo textual */}
           <div className="home-feature-content">
             <span className="home-feature-label">
               A natureza mais perto de você
@@ -183,10 +149,8 @@ function Home() {
             </Link>
           </div>
 
-          {/* Composição fotográfica */}
           <div className="home-garden-media">
 
-            {/* Fotografia principal */}
             <div className="home-garden-photo home-garden-photo--main">
               <img
                 src="/images/home-jardim-2.jpg"
@@ -196,7 +160,6 @@ function Home() {
               />
             </div>
 
-            {/* Fotografia secundária */}
             <div className="home-garden-photo home-garden-photo--detail">
               <img
                 src="/images/hero-2.jpg"
