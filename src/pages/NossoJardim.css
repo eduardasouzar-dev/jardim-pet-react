@@ -1,4 +1,3 @@
-
 /* =========================================================
    JARDIM PET — NOSSO JARDIM
    Identidade: Botanical Contemporary
@@ -9,7 +8,6 @@
 
 .garden-page {
   --garden-bg: #F8F3E8;
-  --garden-bg-sage: #EDF1DF;
 
   --garden-foliage: #82A94A;
   --garden-forest: #456B38;
@@ -21,8 +19,8 @@
 
   --garden-tile: #FFFCF5;
 
-  --garden-intro: #82A94A;
-  --garden-intro-ink: #263A2A;
+  --garden-intro: #718B49;
+  --garden-intro-ink: #F8F3E8;
 
   --garden-font-display: 'Fraunces', Georgia, serif;
   --garden-font-ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -39,82 +37,240 @@
 
 
 /* =========================================================
-   HERO
+   HERO — NOSSO JARDIM
    ========================================================= */
 
 .garden-intro {
+  --intro-gutter: 24px;
+  --intro-min-h: 480px;
+  --intro-curve: 58px;
+  --intro-text-max: 560px;
+  --intro-photo-max: 760px;
+
+  --intro-photo-mask:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.12) 12%,
+      rgba(0, 0, 0, 0.58) 32%,
+      black 58%
+    );
+
   position: relative;
-  display: flex;
-  align-items: center;
+  isolation: isolate;
 
-  min-height: 440px;
-  padding: 64px 8%;
+  display: grid;
 
+  grid-template-columns:
+    [full-start] minmax(var(--intro-gutter), 0.4fr)
+    [content-start] minmax(0, var(--intro-text-max))
+    [text-end] minmax(0, var(--intro-photo-max))
+    [content-end] minmax(var(--intro-gutter), 1fr)
+    [full-end];
+
+  align-items: stretch;
+
+  padding: 0;
   overflow: hidden;
 
-  background: var(--garden-intro);
+  /* Verde mais profundo: melhora contraste e aproxima da foto */
+  background:
+    radial-gradient(
+      ellipse 50% 90% at 68% 20%,
+      rgba(222, 231, 177, 0.20) 0%,
+      rgba(190, 207, 139, 0.09) 40%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 68% 100% at 84% 82%,
+      rgba(24, 48, 27, 0.36) 0%,
+      rgba(24, 48, 27, 0.16) 45%,
+      transparent 78%
+    ),
+    linear-gradient(
+      115deg,
+      #587339 0%,
+      #4D6934 45%,
+      #3F5A2D 100%
+    );
+
   color: var(--garden-intro-ink);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -24px 48px rgba(34, 53, 28, 0.10);
 }
+
+
+/* ---------- FOLHAGEM TOM SOBRE TOM ---------- */
+
+.garden-intro::before {
+  content: "";
+
+  position: absolute;
+  z-index: 0;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 38%;
+
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 480' preserveAspectRatio='xMinYMid slice'%3E%3Cg fill='rgba(205,220,155,0.13)'%3E%3Cpath transform='translate(30 110) rotate(-28) scale(1.6)' d='M0 -100C90 -50 70 50 0 100C-30 40 -50 -40 0 -100Z'/%3E%3Cpath transform='translate(70 410) rotate(22) scale(1.4)' d='M0 -100C90 -50 70 50 0 100C-30 40 -50 -40 0 -100Z'/%3E%3C/g%3E%3Cg fill='rgba(20,45,25,0.17)'%3E%3Cpath transform='translate(0 270) rotate(-72) scale(1.7)' d='M0 -100C90 -50 70 50 0 100C-30 40 -50 -40 0 -100Z'/%3E%3Cpath transform='translate(190 330) rotate(38) scale(1.1)' d='M0 -100C90 -50 70 50 0 100C-30 40 -50 -40 0 -100Z'/%3E%3C/g%3E%3C/svg%3E") left center / cover no-repeat;
+
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 55%, transparent 100%);
+
+  pointer-events: none;
+}
+
+
+/* ---------- CONTEÚDO ---------- */
 
 .garden-intro-content {
   position: relative;
   z-index: 2;
 
-  width: 48%;
-  max-width: 580px;
+  grid-column: content-start / text-end;
+  grid-row: 1;
+
+  display: grid;
+  align-content: center;
+  justify-items: center;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--intro-min-h);
+
+  padding: 60px 0 calc(var(--intro-curve) + 36px) 48px;
+
+  text-align: center;
 }
 
 .garden-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  justify-content: center;
+  gap: 0.8rem;
 
-  color: var(--garden-intro-ink);
+  margin: 0 0 20px;
+
+  color: #F6DDB0;
+  font-family: var(--garden-font-ui);
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
   text-transform: uppercase;
+
+  text-shadow:
+    0 1px 3px rgba(35, 51, 28, 0.18),
+    0 0 12px rgba(222, 231, 177, 0.16);
+}
+
+.garden-eyebrow::before,
+.garden-eyebrow::after {
+  content: "";
+
+  width: 1.75rem;
+  height: 1px;
+  flex-shrink: 0;
+
+  box-shadow:
+    0 0 5px rgba(246, 221, 176, 0.35),
+    0 0 10px rgba(222, 231, 177, 0.18);
 }
 
 .garden-eyebrow::before {
-  content: "";
+  background: linear-gradient(
+    90deg,
+    rgba(246, 221, 176, 0.4),
+    #F6DDB0
+  );
+}
 
-  width: 1.8rem;
-  height: 1px;
-
-  background: currentColor;
+.garden-eyebrow::after {
+  background: linear-gradient(
+    270deg,
+    rgba(246, 221, 176, 0.4),
+    #F6DDB0
+  );
 }
 
 .garden-intro h1 {
-  margin: 18px 0;
+  width: 100%;
+  max-width: 540px;
 
-  color: var(--garden-intro-ink);
-  font-family: var(--garden-font-display);
-  font-size: clamp(44px, 6vw, 76px);
-  font-weight: 650;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-}
-
-.garden-intro p {
-  max-width: 440px;
   margin: 0;
 
   color: var(--garden-intro-ink);
-  font-size: 16px;
-  line-height: 1.7;
+  font-family: var(--garden-font-display);
+  font-size: clamp(48px, 4.6vw, 64px);
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+
+  text-align: center;
+  text-wrap: balance;
+
+  text-shadow: 0 2px 8px rgba(24, 40, 20, 0.22);
+}
+
+.garden-intro h1 em {
+  font-style: italic;
+  font-weight: 450;
+}
+
+.garden-intro p {
+  width: 100%;
+  max-width: 500px;
+
+  margin: 26px 0 0;
+
+  color: rgba(248, 243, 232, 0.96);
+  font-family: var(--garden-font-ui);
+  font-size: clamp(16px, 1.4vw, 18px);
+  font-weight: 450;
+  line-height: 1.65;
+
+  text-align: center;
+  text-wrap: balance;
+
+  text-shadow: 0 1px 4px rgba(24, 40, 20, 0.2);
+}
+
+
+/* ---------- TÍTULO MAIOR (SOMENTE DESKTOP) ---------- */
+
+@media (min-width: 1001px) {
+  .garden-intro h1 {
+    max-width: 560px;
+    font-size: clamp(52px, 5vw, 74px);
+  }
 }
 
 
 /* ---------- FOTOGRAFIA ---------- */
 
 .garden-intro-image {
-  position: absolute;
-  top: 0;
-  right: 0;
+  position: relative;
+  z-index: 1;
 
-  width: 58%;
+  grid-column: text-end / full-end;
+  grid-row: 1;
+
+  align-self: stretch;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
   height: 100%;
+
+  margin: 0;
+
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .garden-intro-image img {
@@ -124,23 +280,32 @@
   height: 100%;
 
   object-fit: cover;
-  object-position: 30% center;
+  object-position: 42% center;
 
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.15) 12%,
-    rgba(0, 0, 0, 0.65) 32%,
-    black 55%
-  );
+  -webkit-mask-image: var(--intro-photo-mask);
+  mask-image: var(--intro-photo-mask);
+}
 
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.15) 12%,
-    rgba(0, 0, 0, 0.65) 32%,
-    black 55%
-  );
+
+/* ---------- CURVA INFERIOR ---------- */
+
+.garden-intro::after {
+  content: "";
+
+  position: absolute;
+  z-index: 3;
+
+  right: -5%;
+  bottom: -1px;
+  left: -5%;
+
+  height: var(--intro-curve);
+
+  background: var(--garden-bg);
+
+  clip-path: ellipse(75% 100% at 54% 100%);
+
+  pointer-events: none;
 }
 
 
@@ -480,7 +645,7 @@
   width: 100vw;
   margin-left: -50vw;
 
-  background: var(--garden-bg-sage);
+  background: var(--garden-bg);
 }
 
 .garden-category-header {
@@ -545,20 +710,30 @@
 
 @media (max-width: 1000px) {
   .garden-intro {
-    min-height: 380px;
-    padding: 48px 6%;
+    --intro-min-h: 396px;
+    --intro-curve: 48px;
+
+    grid-template-columns:
+      [full-start] var(--intro-gutter)
+      [content-start] minmax(0, 1.25fr)
+      [text-end] minmax(0, 1fr)
+      [content-end] var(--intro-gutter)
+      [full-end];
   }
 
   .garden-intro-content {
-    width: 55%;
-  }
-
-  .garden-intro-image {
-    width: 55%;
+    padding: 52px 0 calc(var(--intro-curve) + 32px) 32px;
   }
 
   .garden-intro h1 {
-    font-size: clamp(40px, 7vw, 60px);
+    max-width: 480px;
+    font-size: clamp(42px, 5.2vw, 56px);
+  }
+
+  .garden-intro p {
+    max-width: 420px;
+    margin-top: 24px;
+    font-size: 16px;
   }
 
   .garden-navigation {
@@ -598,53 +773,66 @@
 
 @media (max-width: 760px) {
   .garden-intro {
-    min-height: 480px;
-    padding: 48px 24px;
+    --intro-min-h: 0px;
+    --intro-curve: 42px;
 
-    align-items: flex-end;
+    --intro-photo-mask:
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.25) 10%,
+        #000 28%,
+        #000 100%
+      );
+
+    grid-template-columns:
+      [full-start] minmax(var(--intro-gutter), 1fr)
+      [content-start] minmax(0, 600px)
+      [content-end] minmax(var(--intro-gutter), 1fr)
+      [full-end];
+  }
+
+  /* Folhagem decorativa desligada no mobile */
+  .garden-intro::before {
+    display: none;
   }
 
   .garden-intro-content {
-    width: 100%;
-    max-width: 100%;
+    grid-column: content-start / content-end;
+    grid-row: 1;
+
+    min-height: 0;
+    padding: 52px 0 0;
   }
 
-  .garden-eyebrow,
-  .garden-intro h1,
-  .garden-intro p {
-    position: relative;
-    z-index: 2;
+  .garden-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
   }
 
   .garden-intro h1 {
-    font-size: 48px;
+    max-width: 520px;
+    margin-top: 0;
+    font-size: clamp(42px, 8vw, 54px);
   }
 
   .garden-intro p {
-    font-size: 15px;
+    max-width: 480px;
+    margin-top: 20px;
+    font-size: 16px;
   }
 
   .garden-intro-image {
+    grid-column: full-start / full-end;
+    grid-row: 2;
+
     width: 100%;
-    height: 100%;
+    height: clamp(210px, 42vw, 300px);
+    margin-top: 26px;
   }
 
   .garden-intro-image img {
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(0, 0, 0, 0.15) 15%,
-      rgba(0, 0, 0, 0.6) 40%,
-      black 65%
-    );
-
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(0, 0, 0, 0.15) 15%,
-      rgba(0, 0, 0, 0.6) 40%,
-      black 65%
-    );
+    object-position: center 45%;
   }
 
   .garden-section {
@@ -711,16 +899,41 @@
   }
 
   .garden-intro {
-    padding: 36px 20px 30px;
+    --intro-gutter: 20px;
+    --intro-curve: 34px;
+  }
+
+  .garden-intro-content {
+    padding-top: 46px;
+  }
+
+  .garden-eyebrow {
+    gap: 0.6rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.11em;
+  }
+
+  .garden-eyebrow::before,
+  .garden-eyebrow::after {
+    width: 1.4rem;
   }
 
   .garden-intro h1 {
-    font-size: 44px;
+    max-width: 520px;
+    font-size: clamp(40px, 10vw, 48px);
   }
 
   .garden-intro p {
+    max-width: 340px;
+    margin-top: 16px;
+
     font-size: 0.96rem;
     line-height: 1.6;
+  }
+
+  .garden-intro-image {
+    height: 210px;
+    margin-top: 22px;
   }
 
   .garden-section {

@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import useProducts from '../hooks/useProducts'
 import ProductCard from '../components/ProductCard'
@@ -44,16 +43,6 @@ function NossoJardim() {
     (section) => section.products.length > 0
   )
 
-  const visibleSections = visibleCatalog.length
-
-  let summary = ''
-
-  if (!loading && !error) {
-    summary = search.trim()
-      ? pluralize(filteredProducts.length, 'resultado', 'resultados')
-      : `${pluralize(filteredProducts.length, 'produto', 'produtos')} em ${pluralize(visibleSections, 'categoria', 'categorias')}`
-  }
-
   return (
     <main className="garden-page">
 
@@ -64,11 +53,13 @@ function NossoJardim() {
             CULTIVE SEU CANTINHO
           </span>
 
-          <h1>Nosso Jardim</h1>
+          <h1>
+            Nosso <em>Jardim</em>
+          </h1>
 
           <p>
-            Plantas, vasos e pequenos detalhes para trazer
-            mais natureza e vida para o seu dia a dia.
+            Do broto ao vaso, tudo para deixar sua casa
+            mais verde e cheia de vida.
           </p>
         </div>
 
@@ -103,10 +94,10 @@ function NossoJardim() {
                   loading || error
                     ? ''
                     : pluralize(
-                        section.products.length,
-                        'produto',
-                        'produtos'
-                      )
+                      section.products.length,
+                      'produto',
+                      'produtos'
+                    )
 
                 return (
                   <a
@@ -134,14 +125,10 @@ function NossoJardim() {
           </div>
         </div>
 
-        {/* BUSCA E RESUMO */}
+        {/* BUSCA */}
         <div className="garden-toolbar">
           <div className="garden-toolbar-title">
             <h2>Produtos para o seu jardim</h2>
-
-            <p className="garden-toolbar-count" aria-live="polite">
-              {summary}
-            </p>
           </div>
 
           <div className="garden-search">
@@ -189,9 +176,8 @@ function NossoJardim() {
         ) : (
           visibleCatalog.map((section, index) => (
             <section
-              className={`garden-category ${
-                index % 2 === 1 ? 'garden-category--sage' : ''
-              }`}
+              className={`garden-category ${index % 2 === 1 ? 'garden-category--sage' : ''
+                }`}
               id={`jardim-${section.id}`}
               key={section.id}
             >

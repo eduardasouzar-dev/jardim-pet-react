@@ -1,9 +1,13 @@
+/* =========================================================
+   JARDIM PET — PRODUCT CARD
+   Identidade: Botanical Contemporary
+   ========================================================= */
 
 .product-card {
   overflow: hidden;
-  border: 1px solid #E2CEC5;
+  border: 1px solid #E3DDCB;
   border-radius: 16px;
-  background-color: #FBF7F0;
+  background-color: #F8F3E8;
   transition:
     transform 0.3s ease,
     border-color 0.3s ease,
@@ -23,16 +27,18 @@
 }
 
 .product-card-open:focus-visible {
-  outline: 2px solid #A66F5D;
+  outline: 2px solid #49643B;
   outline-offset: -3px;
   border-radius: 16px;
 }
+
+/* ---------- IMAGEM ---------- */
 
 .product-card-image {
   position: relative;
   height: 220px;
   overflow: hidden;
-  background-color: #F0DFD9;
+  background-color: #EDF1DF;
 }
 
 .product-card-image img {
@@ -53,9 +59,11 @@
   height: 100%;
   align-items: center;
   justify-content: center;
-  color: #795044;
+  color: #49643B;
   font-size: 13px;
 }
+
+/* ---------- ETIQUETA ---------- */
 
 .product-card-image .product-card-label {
   position: absolute;
@@ -63,14 +71,16 @@
   left: 14px;
   display: inline-block;
   padding: 7px 12px;
-  border: 1px solid rgba(217, 189, 178, 0.7);
+  border: 1px solid rgba(214, 225, 200, 0.8);
   border-radius: 20px;
-  background-color: rgba(251, 247, 240, 0.94);
-  color: #795044;
+  background-color: rgba(248, 243, 232, 0.95);
+  color: #49643B;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
+
+/* ---------- CONTEÚDO ---------- */
 
 .product-card-content {
   padding: 20px 19px 21px;
@@ -78,7 +88,8 @@
 
 .product-card-type {
   margin: 0 0 9px;
-  color: #A66F5D;
+  color: #82916B;
+  font-family: 'Figtree', sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.07em;
@@ -87,7 +98,7 @@
 
 .product-card-content h2 {
   margin: 0 0 9px;
-  color: #795044;
+  color: #39362F;
   font-family: 'Fraunces', serif;
   font-size: 21px;
   font-weight: 500;
@@ -103,19 +114,23 @@
   line-height: 1.6;
 }
 
+/* ---------- PREÇO ---------- */
+
 .product-card-price {
   margin: 0;
-  color: #A66F5D;
+  color: #49643B;
   font-family: 'Figtree', sans-serif;
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
+/* ---------- DETALHES ---------- */
+
 .product-card-details {
   display: inline-block;
   margin-top: 15px;
-  color: #795044;
+  color: #49643B;
   font-family: 'Figtree', sans-serif;
   font-size: 12px;
   font-weight: 600;
@@ -125,17 +140,21 @@
 }
 
 .product-card-open:hover .product-card-details {
-  color: #A66F5D;
+  color: #82916B;
   transform: translateX(3px);
 }
+
+/* ---------- HOVER ---------- */
 
 @media (hover: hover) {
   .product-card:hover {
     transform: translateY(-4px);
-    border-color: #D9BDB2;
-    box-shadow: 0 12px 28px rgba(121, 80, 68, 0.09);
+    border-color: #C9DDAA;
+    box-shadow: 0 12px 28px rgba(48, 56, 45, 0.09);
   }
 }
+
+/* ---------- RESPONSIVIDADE ---------- */
 
 @media (max-width: 600px) {
   .product-card-image {
@@ -150,6 +169,8 @@
     font-size: 19px;
   }
 }
+
+/* ---------- MOVIMENTO REDUZIDO ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   .product-card,
