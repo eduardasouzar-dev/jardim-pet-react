@@ -1,64 +1,44 @@
 /* =========================================================
-   JARDIM PET — MUNDO PET
+   MUNDO PET — JARDIM PET
    Identidade: Botanical Contemporary
 
    Tipografia:
-   - Fraunces → títulos e destaques
-   - Figtree  → textos e interface
+   - Bricolage Grotesque → títulos e destaques
+   - Figtree             → textos e interface
 
-   Composição:
-   - Abertura em terracota com iluminação e profundidade
-   - Identificação centralizada
-   - Título e descrição em uma coluna equilibrada
-   - Fotografia integrada lateralmente
-   - Transição inferior em curva ampla
-   - Navegação em seção própria
-   - Catálogo em blocos alternados de creme e rosé suave
+   Paleta:
+   - Creme
+   - Sálvia
+   - Verde botânico
+   - Argila clara como detalhe
    ========================================================= */
 
 
-/* ---------- DESTAQUE TIPOGRÁFICO ---------- */
-
-.title-highlight {
-  font-style: italic;
-  font-weight: 450;
-}
-
-
-/* ---------- TOKENS ---------- */
+/* ---------- BASE E TOKENS ---------- */
 
 .catalog-page {
   --mp-bg: #F8F3E8;
-  --mp-bg-sage: #F5EBE6;
+  --mp-bg-sage: #EDF2E3;
 
-  /* Paleta rosé e terrosa */
-  --mp-foliage: #A66F5D;
-  --mp-forest: #795044;
-  --mp-olive: #C49B8C;
+  --mp-cream: #F3EEDF;
+  --mp-cream-deep: #E9E8D8;
 
-  /* Cartões de categorias */
-  --mp-category-bg: #F0DFD9;
-  --mp-category-border: #D9BDB2;
-  --mp-category-text: #795044;
-  --mp-category-arrow: #A66F5D;
-  --mp-category-hover: #E9D2CA;
-  --mp-category-hover-border: #A66F5D;
+  --mp-foliage: #829B68;
+  --mp-forest: #49643B;
+  --mp-olive: #A3B58A;
 
-  /* Terracota da abertura */
-  --mp-clay: #E29B5B;
-  --mp-clay-text: #79543A;
-  --mp-intro-ink: #F8F3E8;
+  --mp-clay: #C47C4E;
+  --mp-clay-deep: #A96540;
+  --mp-clay-light: #DDAA7C;
+  --mp-clay-text: #896044;
 
-  /* Textos e superfícies */
-  --mp-ink: #39362F;
-  --mp-muted: #756D5E;
-  --mp-line: #E2CEC5;
-  --mp-tile: #F0DFD9;
+  --mp-ink: #393B32;
+  --mp-muted: #737568;
+  --mp-line: #DFE4D5;
 
-  --mp-intro-photo: url('/images/cachorro-na-caminha.jpg');
-
-  --mp-font-display: 'Fraunces', Georgia, serif;
-  --mp-font-ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mp-tile: #EEF1E5;
+  --mp-tile-border: #DCE4D2;
+  --mp-tile-hover: #E5EBD9;
 
   min-height: 60vh;
   padding-bottom: 40px;
@@ -67,12 +47,14 @@
 
   background: var(--mp-bg);
   color: var(--mp-ink);
-  font-family: var(--mp-font-ui);
+
+  font-family: 'Figtree', sans-serif;
 }
 
 
 /* =========================================================
-   ABERTURA
+   HERO / INTRO
+   Argila clara + Mel + pata em relevo
    ========================================================= */
 
 .catalog-intro {
@@ -82,503 +64,609 @@
   --intro-text-max: 588px;
   --intro-photo-max: 760px;
 
-  /* Integração lateral da fotografia (começa mais cedo) */
-  --intro-photo-mask:
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(0, 0, 0, 0.04) 5%,
-      rgba(0, 0, 0, 0.16) 11%,
-      rgba(0, 0, 0, 0.38) 18%,
-      rgba(0, 0, 0, 0.66) 26%,
-      rgba(0, 0, 0, 0.88) 33%,
-      #000 40%
-    );
-
-  /* Patinhas tom sobre tom, atrás do texto */
-  --intro-decor:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480' preserveAspectRatio='xMinYMid slice'%3E%3Cdefs%3E%3Cg id='p'%3E%3Cpath d='M0 -8C26 -8 44 14 44 34C44 52 28 58 0 58C-28 58 -44 52 -44 34C-44 14 -26 -8 0 -8Z'/%3E%3Cellipse cx='-52' cy='-28' rx='14' ry='20' transform='rotate(-25 -52 -28)'/%3E%3Cellipse cx='-20' cy='-58' rx='15' ry='21' transform='rotate(-8 -20 -58)'/%3E%3Cellipse cx='20' cy='-58' rx='15' ry='21' transform='rotate(8 20 -58)'/%3E%3Cellipse cx='52' cy='-28' rx='14' ry='20' transform='rotate(25 52 -28)'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='rgba(255,236,205,0.14)'%3E%3Cuse href='%23p' transform='translate(50 120) rotate(-26) scale(1.35)'/%3E%3Cuse href='%23p' transform='translate(40 420) rotate(-10) scale(1.1)'/%3E%3C/g%3E%3Cg fill='rgba(95,45,18,0.15)'%3E%3Cuse href='%23p' transform='translate(300 95) rotate(22) scale(0.85)'/%3E%3Cuse href='%23p' transform='translate(210 330) rotate(14) scale(1)'/%3E%3C/g%3E%3C/svg%3E")
-    left center / 36% 100% no-repeat;
-
   position: relative;
   isolation: isolate;
 
   display: grid;
-
   grid-template-columns:
-    [full-start] minmax(var(--intro-gutter), 0.4fr)
-    [content-start] minmax(0, var(--intro-text-max))
-    [text-end] minmax(0, var(--intro-photo-max))
-    [content-end] minmax(var(--intro-gutter), 1fr)
-    [full-end];
+    minmax(var(--intro-gutter), 1fr)
+    minmax(0, var(--intro-text-max))
+    minmax(0, var(--intro-photo-max))
+    minmax(var(--intro-gutter), 1fr);
 
-  /* Terracota mais profundo: melhora o contraste do texto */
-  background:
-    var(--intro-decor),
+  min-height: var(--intro-min-h);
+
+  overflow: hidden;
+
+  background-color: #E6C18F;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),
+
     radial-gradient(
-      ellipse 50% 90% at 68% 20%,
-      rgba(255, 232, 197, 0.20) 0%,
-      rgba(255, 224, 180, 0.09) 40%,
-      transparent 75%
+      ellipse at 18% 20%,
+      rgba(255, 248, 229, 0.82) 0%,
+      rgba(255, 244, 219, 0.38) 28%,
+      transparent 62%
     ),
+
     radial-gradient(
-      ellipse 68% 100% at 84% 82%,
-      rgba(112, 55, 25, 0.30) 0%,
-      rgba(112, 55, 25, 0.13) 45%,
-      transparent 78%
+      ellipse at 42% 92%,
+      rgba(198, 137, 91, 0.22) 0%,
+      rgba(218, 159, 105, 0.12) 35%,
+      transparent 66%
     ),
+
+    radial-gradient(
+      ellipse at 78% 12%,
+      rgba(255, 231, 196, 0.42) 0%,
+      transparent 48%
+    ),
+
+    radial-gradient(
+      ellipse at 5% 100%,
+      rgba(166, 111, 73, 0.10) 0%,
+      transparent 48%
+    ),
+
     linear-gradient(
-      115deg,
-      #A65A2F 0%,
-      #9C5230 45%,
-      #8A4526 100%
+      118deg,
+      #EBCB9F 0%,
+      #E6C18F 48%,
+      #DDAA7C 100%
     );
 
-  box-shadow:
-    inset 0 18px 36px rgba(255, 255, 255, 0.11),
-    inset 0 -24px 42px rgba(91, 48, 24, 0.15);
+  background-size:
+    180px 180px,
+    auto,
+    auto,
+    auto,
+    auto,
+    auto;
 
-  color: var(--mp-intro-ink);
+  background-position:
+    left top,
+    left top,
+    center bottom,
+    right top,
+    left bottom,
+    center;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -18px 38px rgba(121, 91, 63, 0.07),
+    inset 18px 0 35px rgba(255, 244, 219, 0.08);
 }
 
 
-/* ---------- FOTOGRAFIA ---------- */
+/* Fotografia e transição orgânica */
 
 .catalog-intro::before {
-  content: "";
+  content: '';
 
-  grid-column: text-end / full-end;
-  grid-row: 1;
+  position: absolute;
+  z-index: -1;
 
-  z-index: 0;
-  pointer-events: none;
+  inset: 0 0 0 auto;
 
-  background:
-    var(--mp-intro-photo)
-    center 48% / cover no-repeat;
+  width: min(62%, var(--intro-photo-max));
 
-  -webkit-mask-image: var(--intro-photo-mask);
-  mask-image: var(--intro-photo-mask);
-  mask-composite: intersect;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(230, 193, 143, 0.10) 0%,
+      transparent 24%,
+      rgba(92, 78, 55, 0.07) 100%
+    ),
+    url('/images/cachorro-na-caminha.jpg');
+
+  background-size: cover;
+  background-position: center 48%;
+  background-repeat: no-repeat;
+
+  opacity: 0.96;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.10) 8%,
+    rgba(0, 0, 0, 0.42) 23%,
+    rgba(0, 0, 0, 0.82) 39%,
+    #000 55%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.10) 8%,
+    rgba(0, 0, 0, 0.42) 23%,
+    rgba(0, 0, 0, 0.82) 39%,
+    #000 55%
+  );
 }
 
 
-/* ---------- TRANSIÇÃO ENTRE ABERTURA E CONTEÚDO ---------- */
+/* Curva inferior */
 
 .catalog-intro::after {
-  content: "";
+  content: '';
 
   position: absolute;
   z-index: 2;
-  right: -5%;
-  bottom: -1px;
-  left: -5%;
 
+  left: -5%;
+  bottom: -1px;
+
+  width: 110%;
   height: var(--intro-curve);
 
   background: var(--mp-bg);
 
-  clip-path: ellipse(75% 100% at 54% 100%);
+  border-radius: 58% 42% 0 0 / 100% 100% 0 0;
 
   pointer-events: none;
 }
 
 
-/* =========================================================
-   IDENTIFICAÇÃO
-   ========================================================= */
+/* Conteúdo */
+
+.catalog-intro-content {
+  grid-column: 2 / 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  min-height: var(--intro-min-h);
+
+  padding:
+    60px
+    0
+    calc(var(--intro-curve) + 36px)
+    0;
+
+  position: relative;
+  z-index: 1;
+}
+
+
+/* Pata decorativa em relevo */
+
+.catalog-intro-content::before {
+  content: '';
+
+  position: absolute;
+  z-index: -1;
+
+  top: calc(50% + 95px);
+  left: 16px;
+
+  width: 820px;
+  height: 820px;
+
+  transform: translateY(-50%) rotate(-21deg);
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cdefs%3E%3Cfilter id='r' x='-8%25' y='-8%25' width='116%25' height='116%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='2' seed='7' result='w'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='w' scale='7' xChannelSelector='R' yChannelSelector='G' result='shape'/%3E%3CfeGaussianBlur in='shape' stdDeviation='8' result='b1'/%3E%3CfeGaussianBlur in='shape' stdDeviation='22' result='b2'/%3E%3CfeComposite in='b1' in2='b2' operator='arithmetic' k1='0' k2='.4' k3='.4' k4='0' result='hm'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3' result='g'/%3E%3CfeColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .5 0 0 0 0' result='ga'/%3E%3CfeComposite in='hm' in2='ga' operator='arithmetic' k1='0' k2='1' k3='.09' k4='0' result='h'/%3E%3CfeFlood flood-color='%23C88E60' flood-opacity='.16'/%3E%3CfeComposite in2='shape' operator='in' result='body'/%3E%3CfeDiffuseLighting in='h' surfaceScale='14' diffuseConstant='1' lighting-color='%23fff' result='d'%3E%3CfeDistantLight azimuth='246' elevation='52'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix in='d' type='matrix' values='0 0 0 0 .52  0 0 0 0 .31  0 0 0 0 .17  -2.2 0 0 0 1.734' result='sh0'/%3E%3CfeComposite in='sh0' in2='shape' operator='in' result='shade'/%3E%3CfeSpecularLighting in='h' surfaceScale='14' specularConstant='.8' specularExponent='22' lighting-color='%23FFF4DC' result='s'%3E%3CfeDistantLight azimuth='246' elevation='38'/%3E%3C/feSpecularLighting%3E%3CfeComposite in='s' in2='shape' operator='in' result='hl'/%3E%3CfeGaussianBlur in='shape' stdDeviation='5' result='sb'/%3E%3CfeOffset in='sb' dx='2' dy='6' result='so'/%3E%3CfeFlood flood-color='%237A4A2B' flood-opacity='.30'/%3E%3CfeComposite in2='so' operator='in' result='sc'/%3E%3CfeComposite in='sc' in2='shape' operator='out' result='cast'/%3E%3CfeMerge%3E%3CfeMergeNode in='cast'/%3E%3CfeMergeNode in='body'/%3E%3CfeMergeNode in='shade'/%3E%3CfeMergeNode in='hl'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23r)'%3E%3Cg transform='rotate(-7 300 300)' fill='%23000'%3E%3Cpath d='M143 220 C116 208 92 176 96 142 C99 108 124 84 150 90 C178 96 196 126 193 160 C191 190 178 211 160 221 C154 224 148 223 143 220Z'/%3E%3Cpath d='M246 176 C222 150 224 96 250 66 C272 41 308 40 326 66 C344 92 338 136 316 162 C302 179 282 187 264 186 C256 185 250 181 246 176Z'/%3E%3Cpath d='M360 182 C346 152 350 108 376 86 C398 68 430 76 444 102 C458 130 452 164 430 184 C414 198 388 202 372 194 C366 191 362 187 360 182Z'/%3E%3Cpath d='M456 258 C447 234 454 206 478 193 C502 181 530 192 538 216 C546 242 534 268 510 278 C488 286 464 278 456 258Z'/%3E%3Cpath d='M176 354 C174 318 202 286 234 266 C250 256 270 266 292 272 C318 279 340 262 362 270 C392 282 414 318 414 358 C414 394 398 424 372 442 C358 452 346 462 328 460 C312 458 304 470 284 470 C266 470 258 460 242 458 C216 454 196 434 185 410 C178 394 176 374 176 354Z'/%3E%3C/g%3E%3C/g%3E%3Cg transform='rotate(-7 300 300)' fill='none' stroke-linecap='round'%3E%3Cg transform='translate(-.8 -1)' stroke='%238D5738' stroke-opacity='.30' stroke-width='2.6'%3E%3Cpath d='M214 372 C236 340 272 326 306 332'/%3E%3Cpath d='M226 404 C252 430 290 438 322 428'/%3E%3Cpath d='M262 160 C286 164 306 150 314 128'/%3E%3Cpath d='M386 178 C408 178 426 164 432 142'/%3E%3C/g%3E%3Cg transform='translate(1 1.3)' stroke='%23FFF4DC' stroke-opacity='.42' stroke-width='2'%3E%3Cpath d='M214 372 C236 340 272 326 306 332'/%3E%3Cpath d='M226 404 C252 430 290 438 322 428'/%3E%3Cpath d='M262 160 C286 164 306 150 314 128'/%3E%3Cpath d='M386 178 C408 178 426 164 432 142'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  opacity: 0.62;
+
+  pointer-events: none;
+}
+
+
+/* Identificação superior */
 
 .catalog-eyebrow {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-self: center;
-  gap: 0.8rem;
+  gap: 12px;
 
-  margin: 0 0 20px;
+  margin-bottom: 24px;
 
-  color: #FFE9BC;
-  font-family: var(--mp-font-ui);
+  color: #795B3F;
+
+  font-family: 'Figtree', sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  line-height: 1.4;
-  text-transform: uppercase;
 
-  text-shadow:
-    0 1px 3px rgba(91, 48, 24, 0.18),
-    0 0 12px rgba(255, 239, 211, 0.16);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
 }
 
 .catalog-eyebrow::before,
 .catalog-eyebrow::after {
-  content: "";
+  content: '';
 
-  width: 1.75rem;
+  width: clamp(42px, 4.5vw, 64px);
   height: 1px;
-  flex-shrink: 0;
 
-  box-shadow:
-    0 0 5px rgba(255, 233, 188, 0.35),
-    0 0 10px rgba(255, 239, 211, 0.18);
-}
-
-.catalog-eyebrow::before {
   background: linear-gradient(
     90deg,
-    rgba(255, 233, 188, 0.4),
-    #FFE9BC
+    transparent,
+    rgba(121, 91, 63, 0.72)
   );
 }
 
 .catalog-eyebrow::after {
-  background: linear-gradient(
-    270deg,
-    rgba(255, 233, 188, 0.4),
-    #FFE9BC
-  );
+  transform: scaleX(-1);
 }
 
 
-/* =========================================================
-   CONTEÚDO PRINCIPAL DA ABERTURA
-   ========================================================= */
-
-.catalog-intro-content {
-  grid-column: content-start / text-end;
-  grid-row: 1;
-
-  position: relative;
-  z-index: 1;
-
-  display: grid;
-  align-content: center;
-  justify-items: center;
-
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  min-height: var(--intro-min-h);
-
-  padding: 60px 0 calc(var(--intro-curve) + 36px) 48px;
-}
-
-
-/* ---------- TÍTULO ---------- */
+/* Título principal do Hero — exclusivo do h1 */
 
 .catalog-intro-title {
-  width: 100%;
-  max-width: 540px;
-
-  justify-self: center;
-
+  max-width: 650px;
   margin: 0;
 
-  color: var(--mp-intro-ink);
-  font-family: var(--mp-font-display);
-  font-size: clamp(48px, 4.6vw, 64px);
-  font-weight: 550;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  color: #5C4E37;
 
-  text-align: center;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(54px, 5.2vw, 74px);
+  font-weight: 500;
+
+  line-height: 1.02;
+  letter-spacing: -0.04em;
   text-wrap: balance;
-
-  text-shadow: 0 2px 8px rgba(70, 35, 15, 0.22);
 }
 
 .catalog-intro-title em {
-  font-style: italic;
-  font-weight: 400;
+  color: #A45F3D;
+  font-weight: 500;
+  font-style: normal;
 }
 
 
-/* ---------- DESCRIÇÃO ---------- */
+/* Descrição do Hero */
 
 .catalog-intro-description {
-  width: 100%;
-  max-width: 500px;
+  max-width: 460px;
 
-  justify-self: center;
+  margin: 25px 0 0;
 
-  margin: 26px 0 0;
+  color: #68563F;
 
-  color: var(--mp-intro-ink);
-  font-family: var(--mp-font-ui);
-  font-size: clamp(16px, 1.4vw, 18px);
-  font-weight: 450;
-  line-height: 1.65;
+  font-family: 'Figtree', sans-serif;
+  font-size: clamp(15px, 1.2vw, 17px);
+  font-weight: 400;
 
-  text-align: center;
-  text-wrap: balance;
-
-  text-shadow: 0 1px 4px rgba(70, 35, 15, 0.2);
+  line-height: 1.7;
+  letter-spacing: 0.005em;
 }
 
 
 /* =========================================================
-   CONTEÚDO PRINCIPAL
+   NAVEGAÇÃO DE CATEGORIAS
    ========================================================= */
 
-.catalog-section {
-  width: min(calc(100% - 48px), 1200px);
+.catalog-navigation {
+  margin-bottom: 76px;
+  padding-top: 58px;
+}
+
+.category-dock {
+  width: min(100% - 48px, 1200px);
   margin: 0 auto;
 }
 
 
 /* =========================================================
-   NAVEGAÇÃO POR CATEGORIAS
+   CHAMADA DAS CATEGORIAS
+   Composição editorial assimétrica
    ========================================================= */
 
-.catalog-navigation {
-  margin: 0 0 76px;
-  padding: 58px 0 0;
-
-  color: var(--mp-forest);
-}
-
-
-/* ---------- CABEÇALHO ---------- */
-
-.category-dock {
-  width: 100%;
-}
-
 .category-dock-heading {
-  padding-bottom: 30px;
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.8fr);
+  align-items: end;
+  column-gap: clamp(40px, 6vw, 88px);
+
+  margin-bottom: 56px;
+
+  text-align: left;
 }
+
+
+/* Título — protagonista */
 
 .category-dock-heading h2 {
+  max-width: 780px;
   margin: 0;
 
-  color: var(--mp-forest);
-  font-family: var(--mp-font-display);
-  font-size: clamp(27px, 2.6vw, 32px);
-  font-weight: 450;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  color: #49643B;
+
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(44px, 5.2vw, 70px);
+  font-weight: 500;
+
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
-.category-dock-heading p {
-  margin: 9px 0 0;
+.category-dock-heading h2 em {
+  color: #A96540;
+  font-style: italic;
+  font-weight: 500;
+}
 
-  color: var(--mp-muted);
-  font-family: var(--mp-font-ui);
-  font-size: 15px;
-  font-weight: 450;
-  line-height: 1.6;
+
+/* Bloco de apoio — filete em argila + texto + chamada */
+
+.category-dock-aside {
+  max-width: 330px;
+
+  padding: 4px 0 6px 22px;
+
+  border-left: 3px solid #C47C4E;
+}
+
+.category-dock-aside p {
+  margin: 0;
+
+  color: #737568;
+
+  font-family: 'Figtree', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+}
+
+
+/* Chamada para os cards */
+
+.category-dock-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 18px;
+
+  color: #5F7A4B;
+
+  font-family: 'Figtree', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 
 /* =========================================================
-   CARTÕES DE CATEGORIAS
+   CARDS DE CATEGORIA
+   Conceito: Arcos — Portal de Jardim
    ========================================================= */
 
 .catalog-category-links {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .catalog-category-link {
-  --tile-min-h: 78px;
-  --tile-pad: 18px;
-  --arrow-size: 30px;
+  --category-bg: #DCE6D3;
+  --category-line: rgba(89, 102, 80, 0.26);
+  --category-ink: #596650;
 
   position: relative;
+  isolation: isolate;
 
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-end;
 
   width: 100%;
-  min-height: var(--tile-min-h);
-  padding: 12px var(--tile-pad);
+  max-width: 310px;
+  justify-self: center;
 
-  border: 1px solid var(--mp-category-border);
-  border-radius: 18px;
+  aspect-ratio: 1 / 0.95;
+  padding: 0 18px 22px;
 
-  background: var(--mp-category-bg);
-  color: var(--mp-category-text);
+  background-color: var(--category-bg);
 
+  border: 1px solid rgba(130, 155, 104, 0.12);
+  border-radius: 50% 50% 18px 18px / 52.6% 52.6% 18px 18px;
+
+  color: var(--category-ink);
+  text-align: center;
   text-decoration: none;
 
-  box-shadow: 0 2px 8px rgb(75 48 40 / 4%);
+  box-shadow: 0 3px 10px rgba(89, 102, 80, 0.035);
 
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    background-color 0.25s ease;
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s ease,
+    background-color 0.35s ease;
+}
+
+
+/* Variações de cor */
+
+.catalog-category-link:nth-child(2) {
+  --category-bg: #F1EBCF;
+  --category-line: rgba(112, 105, 75, 0.26);
+  --category-ink: #68684F;
+}
+
+.catalog-category-link:nth-child(3) {
+  --category-bg: #DCE7E5;
+  --category-line: rgba(83, 112, 105, 0.26);
+  --category-ink: #5C716B;
+}
+
+.catalog-category-link:nth-child(4) {
+  --category-bg: #E7E9D8;
+  --category-line: rgba(105, 112, 81, 0.26);
+  --category-ink: #687052;
+}
+
+
+/* Moldura concêntrica */
+
+.catalog-category-link::before {
+  content: '';
+
+  position: absolute;
+  z-index: -1;
+
+  inset: 9px;
+
+  border: 1px solid var(--category-line);
+  border-radius: 50% 50% 10px 10px / 53% 53% 10px 10px;
+
+  pointer-events: none;
+
+  transition:
+    inset 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s ease;
+}
+
+
+/* Ilustrações das categorias */
+
+.catalog-category-illustration {
+  display: block;
+  flex-shrink: 0;
+
+  width: 58px;
+  height: 58px;
+
+  margin-bottom: 22px;
+
+  color: #71846B;
+
+  overflow: visible;
+
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease;
 }
 
 
 /* Nome da categoria */
 
 .catalog-category-name {
-  flex: 1;
-  min-width: 0;
+  max-width: 190px;
 
-  color: var(--mp-category-text);
-  font-family: var(--mp-font-display);
-  font-size: 18px;
+  color: var(--category-ink);
+
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-optical-sizing: auto;
+  font-size: 1.3rem;
   font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-  text-wrap: balance;
-}
 
-
-/* Círculo da seta */
-
-.catalog-category-link::after {
-  content: "";
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex-shrink: 0;
-
-  width: var(--arrow-size);
-  height: var(--arrow-size);
-
-  border: 1px solid var(--mp-category-arrow);
-  border-radius: 50%;
-  background: transparent;
-
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 
 /* Seta */
 
-.catalog-category-link::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
+.catalog-category-link::after {
+  content: '↗';
 
-  top: 50%;
-  right: calc(var(--tile-pad) + var(--arrow-size) * 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  width: calc(var(--arrow-size) * 0.42);
-  height: calc(var(--arrow-size) * 0.42);
+  width: 28px;
+  height: 28px;
 
-  background: var(--mp-category-arrow);
+  margin-top: 12px;
 
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  border: 1px solid rgba(89, 102, 80, 0.28);
+  border-radius: 50%;
 
-  transform: translateY(-50%);
+  color: var(--category-ink);
+
+  font-family: 'Figtree', sans-serif;
+  font-size: 0.9rem;
+
   transition:
-    transform 0.25s ease,
-    background-color 0.25s ease;
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 
 
-/* Interação */
+/* Hover */
 
-.catalog-category-link:hover,
+.catalog-category-link:hover:not([aria-disabled='true']) {
+  transform: translateY(-4px);
+
+  box-shadow: 0 10px 22px rgba(89, 102, 80, 0.08);
+}
+
+.catalog-category-link:hover:not([aria-disabled='true'])::before {
+  inset: 6px;
+  border-color: rgba(89, 102, 80, 0.46);
+}
+
+.catalog-category-link:hover:not([aria-disabled='true'])
+.catalog-category-illustration {
+  color: #596F52;
+  transform: translateY(-3px);
+}
+
+.catalog-category-link:hover:not([aria-disabled='true'])::after {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(89, 102, 80, 0.4);
+
+  transform: translate(2px, -2px);
+}
+
+
+/* Foco por teclado */
+
 .catalog-category-link:focus-visible {
-  border-color: var(--mp-category-hover-border);
-  background: var(--mp-category-hover);
-  box-shadow: 0 6px 16px rgb(75 48 40 / 8%);
-  transform: translateY(-2px);
-}
-
-.catalog-category-link:hover::after,
-.catalog-category-link:focus-visible::after {
-  border-color: var(--mp-category-arrow);
-  background: var(--mp-category-arrow);
-}
-
-.catalog-category-link:hover::before,
-.catalog-category-link:focus-visible::before {
-  background: #FFF8EC;
-  transform: translate(2px, -50%);
-}
-
-.catalog-category-link:active {
-  transform: translateY(-1px);
-}
-
-.catalog-category-link:focus-visible {
-  outline: 3px solid var(--mp-category-arrow);
+  outline: 2px solid #829B68;
   outline-offset: 4px;
 }
 
-.catalog-category-link[aria-disabled="true"] {
-  opacity: 0.5;
-  cursor: default;
-  pointer-events: none;
-}
-
-
-/* Quantidade de produtos oculta */
-
-.catalog-category-count {
-  display: none;
+.catalog-category-link[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.48;
 }
 
 
 /* =========================================================
-   TÍTULO DO CATÁLOGO + BUSCA
+   BARRA DO CATÁLOGO
    ========================================================= */
 
 .catalog-toolbar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: 24px;
 
-  margin-bottom: 14px;
+  width: min(100% - 48px, 1200px);
+
+  margin: 0 auto 32px;
 }
 
 .catalog-toolbar-title h2 {
   margin: 0;
 
   color: var(--mp-forest);
-  font-family: var(--mp-font-display);
-  font-size: clamp(25px, 2.5vw, 31px);
-  font-weight: 450;
+
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(25px, 2.3vw, 31px);
+  font-weight: 500;
+
   letter-spacing: -0.025em;
-  line-height: 1.2;
-}
-
-.catalog-toolbar-count {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-
-  min-height: 1.5em;
-  margin: 9px 0 0;
-
-  color: var(--mp-muted);
-  font-family: var(--mp-font-ui);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.catalog-toolbar-count::before {
-  content: "";
-
-  width: 6px;
-  height: 6px;
-  flex-shrink: 0;
-
-  border-radius: 50%;
-  background: var(--mp-foliage);
-}
-
-.catalog-toolbar-count:empty::before {
-  display: none;
 }
 
 
-/* ---------- BUSCA ---------- */
+/* Busca */
 
 .catalog-search {
   display: flex;
@@ -587,26 +675,16 @@
 
   width: min(100%, 340px);
   min-height: 46px;
-  padding: 0 2px;
 
-  border: none;
-  border-bottom: 1.5px solid var(--mp-olive);
-  border-radius: 0;
+  padding: 0 4px;
 
-  background: transparent;
+  border-bottom: 1px solid #B9C7A8;
 
   transition: border-color 0.25s ease;
 }
 
-.catalog-search:hover {
-  border-bottom-color: var(--mp-forest);
-}
-
 .catalog-search:focus-within {
-  border-bottom-color: var(--mp-forest);
-
-  outline: 2px solid var(--mp-foliage);
-  outline-offset: 4px;
+  border-color: var(--mp-foliage);
 }
 
 .catalog-search-icon {
@@ -614,105 +692,110 @@
   align-items: center;
   justify-content: center;
 
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-
   color: var(--mp-foliage);
 }
 
 .catalog-search-icon svg {
-  width: 100%;
-  height: 100%;
+  width: 19px;
+  height: 19px;
+
+  stroke: currentColor;
 }
 
 .catalog-search input {
   width: 100%;
   min-width: 0;
-  padding: 12px 0;
+
+  padding: 10px 0;
 
   border: none;
   outline: none;
 
   background: transparent;
+
   color: var(--mp-ink);
 
-  font-family: var(--mp-font-ui);
-  font-size: 15px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 0.9rem;
 }
 
 .catalog-search input::placeholder {
-  color: var(--mp-muted);
-  opacity: 0.9;
+  color: #858A79;
+  opacity: 1;
 }
 
-.catalog-search input:focus {
+.catalog-search input:focus-visible {
   outline: none;
 }
 
 
 /* =========================================================
-   CATEGORIAS DE PRODUTOS
+   CATEGORIAS E PRODUTOS
    ========================================================= */
 
 .catalog-category {
   position: relative;
+
+  width: 100%;
+
+  padding: 64px max(24px, calc((100% - 1200px) / 2)) 72px;
+}
+
+.catalog-category--sage {
   isolation: isolate;
-
-  padding: 64px 0 72px;
-
-  scroll-margin-top: 24px;
 }
 
 .catalog-category--sage::before {
-  content: "";
+  content: '';
+
   position: absolute;
   z-index: -1;
 
   top: 0;
   bottom: 0;
-  left: 50%;
 
+  left: 50%;
   width: 100vw;
-  margin-left: -50vw;
+
+  transform: translateX(-50%);
 
   background: var(--mp-bg-sage);
 }
 
+
+/* Cabeçalho de cada categoria */
+
 .catalog-category-header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
 
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
 .catalog-category-header h3 {
   margin: 0;
 
   color: var(--mp-forest);
-  font-family: var(--mp-font-display);
-  font-size: clamp(25px, 2.5vw, 30px);
-  font-style: normal;
-  font-weight: 450;
+
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(25px, 2.2vw, 30px);
+  font-weight: 500;
+
   letter-spacing: -0.025em;
-  line-height: 1.2;
 }
 
 .catalog-category-total {
-  flex-shrink: 0;
+  color: #71845E;
 
-  color: var(--mp-forest);
-  font-family: var(--mp-font-ui);
-  font-size: 14px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 0.82rem;
   font-weight: 600;
 }
 
 
-/* =========================================================
-   GRADE DE PRODUTOS
-   ========================================================= */
+/* Grade de produtos */
 
 .product-grid {
   display: grid;
@@ -721,181 +804,255 @@
 }
 
 
-/* =========================================================
-   MENSAGENS
-   ========================================================= */
+/* Mensagens */
 
 .catalog-message,
 .catalog-empty {
-  padding: 56px 0;
+  width: min(100% - 48px, 1200px);
+
+  margin: 48px auto;
 
   color: var(--mp-muted);
-  font-family: var(--mp-font-ui);
-  font-size: 15px;
-  line-height: 1.7;
+
+  font-family: 'Figtree', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+
+/* Mensagem de catálogo vazio */
+
+.catalog-empty {
   text-align: center;
 }
 
 
 /* =========================================================
-   TABLETS E TELAS MÉDIAS
+   RESPONSIVIDADE — TABLET
    ========================================================= */
 
 @media (max-width: 1000px) {
   .catalog-intro {
     --intro-min-h: 396px;
-    --intro-curve: 48px;
 
     grid-template-columns:
-      [full-start] var(--intro-gutter)
-      [content-start] minmax(0, 1.25fr)
-      [text-end] minmax(0, 1fr)
-      [content-end] var(--intro-gutter)
-      [full-end];
+      24px
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      24px;
   }
 
   .catalog-intro-content {
-    padding: 52px 0 calc(var(--intro-curve) + 32px) 32px;
+    grid-column: 2 / 3;
   }
 
   .catalog-intro-title {
-    max-width: 480px;
-    font-size: clamp(42px, 5.2vw, 56px);
+    font-size: clamp(42px, 5vw, 54px);
   }
 
-  .catalog-intro-description {
-    max-width: 420px;
-    margin-top: 24px;
-    font-size: 16px;
+  .catalog-intro::before {
+    width: 58%;
+  }
+
+  .catalog-intro-content::before {
+    top: calc(50% + 87px);
+    left: 296px;
+
+    width: 640px;
+    height: 640px;
+
+    opacity: 0.54;
   }
 
   .catalog-navigation {
-    margin-bottom: 64px;
-    padding-top: 50px;
+    margin-bottom: 60px;
+  }
+
+  .category-dock-heading {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+    margin-bottom: 48px;
+  }
+
+  .category-dock-heading h2 {
+    font-size: clamp(42px, 7vw, 60px);
+  }
+
+  .category-dock-aside {
+    max-width: 380px;
   }
 
   .catalog-category-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .catalog-category-link {
-    --tile-min-h: 74px;
-    --tile-pad: 16px;
-    --arrow-size: 30px;
   }
 
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-  }
-
-  .catalog-category {
-    padding: 56px 0 64px;
   }
 }
 
 
 /* =========================================================
-   TABLETS PEQUENOS E CELULARES
+   RESPONSIVIDADE — MOBILE
    ========================================================= */
 
 @media (max-width: 760px) {
   .catalog-intro {
     --intro-min-h: 0px;
-    --intro-curve: 42px;
+    --intro-curve: 34px;
 
-    /* Patinhas decorativas desligadas no mobile */
-    --intro-decor: none;
+    display: flex;
+    flex-direction: column;
 
-    /* Integração vertical superior da fotografia */
-    --intro-photo-mask:
-      linear-gradient(
-        180deg,
-        transparent 0%,
-        rgba(0, 0, 0, 0.25) 10%,
-        #000 28%,
-        #000 100%
-      );
-
-    grid-template-columns:
-      [full-start] minmax(var(--intro-gutter), 1fr)
-      [content-start] minmax(0, 600px)
-      [content-end] minmax(var(--intro-gutter), 1fr)
-      [full-end];
-  }
-
-  .catalog-eyebrow {
-    font-size: 0.68rem;
-    letter-spacing: 0.13em;
+    padding: 0 24px;
   }
 
   .catalog-intro-content {
-    grid-column: content-start / content-end;
-    grid-row: 1;
-
     min-height: 0;
+
     padding: 52px 0 0;
+
+    align-items: flex-start;
   }
 
-  .catalog-intro::before {
-    grid-column: full-start / full-end;
-    grid-row: 2;
+  .catalog-intro-content::before {
+    top: 85px;
+    left: auto;
+    right: -179px;
 
-    height: clamp(210px, 42vw, 300px);
-    margin-top: 26px;
+    width: 430px;
+    height: 430px;
 
-    background-position: center 45%;
+    transform: rotate(-21deg);
+
+    opacity: 0.42;
+  }
+
+  .catalog-eyebrow {
+    margin-bottom: 18px;
+
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
   }
 
   .catalog-intro-title {
-    max-width: 520px;
-    font-size: clamp(42px, 8vw, 54px);
+    max-width: 540px;
+
+    font-size: clamp(44px, 8.5vw, 58px);
+    line-height: 1.04;
   }
 
   .catalog-intro-description {
-    max-width: 480px;
-    margin-top: 20px;
-    font-size: 16px;
+    max-width: 470px;
+
+    margin-top: 18px;
+
+    font-size: 0.95rem;
   }
 
-  .catalog-section {
-    width: min(calc(100% - 36px), 600px);
+  .catalog-intro::before {
+    position: relative;
+
+    inset: auto;
+
+    display: block;
+
+    width: calc(100% + 48px);
+    height: clamp(210px, 38vw, 300px);
+
+    margin: 26px -24px 0;
+
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(230, 193, 143, 0.16) 0%,
+        transparent 35%,
+        rgba(92, 78, 55, 0.06) 100%
+      ),
+      url('/images/cachorro-na-caminha.jpg');
+
+    background-size: cover;
+    background-position: center 48%;
+
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 12%,
+      #000 30%
+    );
+
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 12%,
+      #000 30%
+    );
+  }
+
+  .catalog-intro::after {
+    height: var(--intro-curve);
   }
 
   .catalog-navigation {
-    margin: 0 0 56px;
-    padding-top: 46px;
+    margin-bottom: 48px;
+    padding-top: 38px;
+  }
+
+  .category-dock {
+    width: calc(100% - 40px);
   }
 
   .category-dock-heading {
-    padding-bottom: 24px;
+    row-gap: 22px;
+    margin-bottom: 32px;
   }
 
   .category-dock-heading h2 {
-    font-size: 27px;
+    font-size: clamp(34px, 8vw, 46px);
+    line-height: 1.06;
   }
 
-  .category-dock-heading p {
-    font-size: 14px;
+  .category-dock-aside {
+    padding-left: 18px;
+  }
+
+  .category-dock-aside p {
+    font-size: 0.92rem;
+  }
+
+  .category-dock-caption {
+    margin-top: 14px;
+    font-size: 0.63rem;
+    letter-spacing: 0.12em;
+  }
+
+  .catalog-category-links {
+    gap: 12px;
   }
 
   .catalog-category-link {
-    --tile-min-h: 70px;
-    --tile-pad: 14px;
-    --arrow-size: 28px;
+    padding: 0 14px 20px;
+  }
+
+  .catalog-category-illustration {
+    width: 50px;
+    height: 50px;
+
+    margin-bottom: 16px;
   }
 
   .catalog-category-name {
-    font-size: 18px;
+    font-size: 1.18rem;
   }
 
   .catalog-toolbar {
-    align-items: stretch;
+    align-items: flex-start;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
 
-    margin-bottom: 8px;
+    width: calc(100% - 40px);
+
+    margin-bottom: 24px;
   }
 
   .catalog-search {
@@ -903,111 +1060,116 @@
   }
 
   .catalog-category {
-    padding: 48px 0 56px;
+    padding: 48px 20px 54px;
   }
 
   .catalog-category-header {
-    margin-bottom: 24px;
-  }
-}
-
-
-/* =========================================================
-   CELULARES
-   ========================================================= */
-
-@media (max-width: 520px) {
-  .catalog-page {
-    padding-bottom: 24px;
-  }
-
-  .catalog-intro {
-    --intro-gutter: 20px;
-    --intro-curve: 34px;
-  }
-
-  .catalog-eyebrow {
-    gap: 0.6rem;
-    font-size: 0.64rem;
-    letter-spacing: 0.11em;
-  }
-
-  .catalog-eyebrow::before,
-  .catalog-eyebrow::after {
-    width: 1.4rem;
-  }
-
-  .catalog-intro-content {
-    padding-top: 46px;
-  }
-
-  .catalog-intro::before {
-    height: 210px;
-    margin-top: 22px;
-  }
-
-  .catalog-intro-title {
-    font-size: clamp(40px, 10vw, 48px);
-  }
-
-  .catalog-intro-description {
-    margin-top: 18px;
-    font-size: 0.96rem;
-    line-height: 1.6;
-  }
-
-  .catalog-section {
-    width: calc(100% - 36px);
-  }
-
-  .catalog-navigation {
-    padding-top: 40px;
-    margin-bottom: 48px;
-  }
-
-  .category-dock-heading {
-    padding-bottom: 20px;
-  }
-
-  .category-dock-heading h2 {
-    font-size: 25px;
-  }
-
-  .catalog-category-links {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .catalog-category-link {
-    --tile-min-h: 66px;
-    --tile-pad: 16px;
-    --arrow-size: 28px;
-  }
-
-  .catalog-category-name {
-    font-size: 18px;
-  }
-
-  .catalog-toolbar-title h2 {
-    font-size: 25px;
-  }
-
-  .catalog-category {
-    padding: 42px 0 48px;
-  }
-
-  .catalog-category-header {
-    align-items: flex-start;
-    gap: 12px;
+    margin-bottom: 22px;
   }
 
   .catalog-category-header h3 {
     font-size: 25px;
   }
 
-  .catalog-category-total {
-    padding-top: 6px;
-    font-size: 12px;
+  .product-grid {
+    gap: 18px;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE — MOBILE PEQUENO
+   ========================================================= */
+
+@media (max-width: 520px) {
+  .catalog-intro {
+    padding: 0 20px;
+  }
+
+  .catalog-intro-content {
+    padding-top: 46px;
+  }
+
+  .catalog-intro-content::before {
+    top: 85px;
+    right: -170px;
+
+    width: 400px;
+    height: 400px;
+
+    opacity: 0.34;
+  }
+
+  .catalog-eyebrow {
+    font-size: 0.59rem;
+    gap: 8px;
+  }
+
+  .catalog-eyebrow::before,
+  .catalog-eyebrow::after {
+    width: 17px;
+  }
+
+  .catalog-intro-title {
+    font-size: clamp(40px, 9.5vw, 50px);
+    line-height: 1.05;
+  }
+
+  .catalog-intro-description {
+    font-size: 0.91rem;
+  }
+
+  .catalog-intro::before {
+    width: calc(100% + 40px);
+    height: 210px;
+
+    margin-right: -20px;
+    margin-left: -20px;
+  }
+
+  .category-dock {
+    width: calc(100% - 32px);
+  }
+
+  .category-dock-heading h2 {
+    font-size: clamp(32px, 9vw, 40px);
+  }
+
+  .catalog-category-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .catalog-category-link {
+    padding: 0 10px 16px;
+  }
+
+  .catalog-category-link::before {
+    inset: 7px;
+  }
+
+  .catalog-category-link:hover:not([aria-disabled='true'])::before {
+    inset: 5px;
+  }
+
+  .catalog-category-illustration {
+    width: 42px;
+    height: 42px;
+
+    margin-bottom: 12px;
+  }
+
+  .catalog-category-name {
+    font-size: 1.05rem;
+    max-width: none;
+  }
+
+  .catalog-category {
+    padding: 42px 16px 48px;
+  }
+
+  .catalog-category-header h3 {
+    font-size: 23px;
   }
 
   .product-grid {
@@ -1018,33 +1180,24 @@
 
 
 /* =========================================================
-   ROLAGEM SUAVE
-   ========================================================= */
-
-html {
-  scroll-behavior: smooth;
-}
-
-
-/* =========================================================
-   ACESSIBILIDADE — REDUÇÃO DE MOVIMENTO
+   ACESSIBILIDADE
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .catalog-category-link,
   .catalog-category-link::before,
   .catalog-category-link::after,
+  .catalog-category-illustration,
   .catalog-search {
     transition: none;
   }
 
-  .catalog-category-link:hover,
-  .catalog-category-link:focus-visible,
-  .catalog-category-link:active {
+  .catalog-category-link:hover:not([aria-disabled='true']) {
     transform: none;
   }
 
-  html {
-    scroll-behavior: auto;
+  .catalog-category-link:hover:not([aria-disabled='true'])
+  .catalog-category-illustration {
+    transform: none;
   }
 }

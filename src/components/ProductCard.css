@@ -42,12 +42,16 @@
 }
 
 .product-card-image img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  object-position: center;
+  transition: transform .5s ease;
 }
+
 
 .product-card-open:hover .product-card-image img {
   transform: scale(1.045);
